@@ -3,33 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Escape room di Natale – 4T</title>
+<title>Aiutiamo Babbo Natale – Escape room 4T</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--night:#070d24;--night2:#101c45;--glass:rgba(255,255,255,.08);--glass2:rgba(255,255,255,.14);--edge:rgba(255,255,255,.18);--ink:#f4f6ff;--soft:#b9c3e6;--gold:#ffcf5a;--red:#ff4d5e;--green:#3ddc97;--teal:#5ee7ff;--violet:#a98bff}
+:root{--night:#070d24;--night2:#101c45;--edge:rgba(255,255,255,.18);--ink:#f4f6ff;--soft:#b9c3e6;--gold:#ffcf5a;--red:#ff4d5e;--green:#3ddc97;--teal:#5ee7ff;--violet:#a98bff}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
-body{font:17px/1.6 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--night);min-height:100vh;overflow-x:clip}
+body{font:clamp(16px,1.05vw + 12px,18px)/1.6 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--night);min-height:100vh;overflow-x:clip}
 h1,h2,h3{margin:0;line-height:1.1}
-.xmas{font-family:"Mountains of Christmas",cursive;font-weight:700;letter-spacing:.01em}
+.xmas{font-family:"Mountains of Christmas",cursive;font-weight:700}
 .mono,code,pre{font-family:"JetBrains Mono",ui-monospace,monospace}
 button,input{font:inherit;color:inherit}
 b,strong{font-weight:800}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-/* ---------- scena: cielo, aurora, neve, colline ---------- */
 .sky{position:fixed;inset:0;z-index:-3;background:radial-gradient(120% 80% at 50% 0%,#1d2f6b 0%,var(--night2) 35%,var(--night) 75%)}
-.aurora{position:fixed;inset:-20% -10% auto;height:70vh;z-index:-2;filter:blur(48px);opacity:.55;pointer-events:none}
+.aurora{position:fixed;inset:-20% -10% auto;height:70vh;z-index:-2;filter:blur(48px);opacity:.5;pointer-events:none}
 .aurora i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:drift 18s ease-in-out infinite alternate}
 .aurora i:nth-child(1){width:60%;height:45%;left:5%;top:25%;background:#22d3a6;animation-duration:16s}
 .aurora i:nth-child(2){width:55%;height:40%;left:40%;top:15%;background:#7c5cff;animation-duration:22s}
 .aurora i:nth-child(3){width:45%;height:35%;left:20%;top:40%;background:#2ec5ff;animation-duration:19s}
 @keyframes drift{0%{transform:translate(-6%,0) scale(1) rotate(-4deg)}100%{transform:translate(8%,6%) scale(1.15) rotate(5deg)}}
 #snow{position:fixed;inset:0;z-index:-1;pointer-events:none}
-.hills{position:fixed;left:0;right:0;bottom:0;height:22vh;z-index:-1;pointer-events:none}
+.hills{position:fixed;left:0;right:0;bottom:0;height:20vh;z-index:-1;pointer-events:none}
 </style>
 </head>
 <body>
@@ -41,151 +39,189 @@ b,strong{font-weight:800}
   <path fill="#eef3ff" opacity=".16" d="M0 170 C240 120 420 190 700 150 C940 115 1120 190 1440 140 V220 H0Z"/>
 </svg>
 
-<!-- ================= GIOCO (telefoni) ================= -->
+<!-- ================= GIOCO (telefoni, tablet, PC) ================= -->
 <style>
-.wrap{max-width:760px;margin:0 auto;padding:0 16px 120px}
-.lights{position:relative;height:84px;margin:0 -16px 6px;overflow:hidden}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(12px,3vw,32px) 110px}
+.top{max-width:720px;margin:0 auto}
+.lights{position:relative;height:84px;overflow:hidden}
 .lights svg.wire{position:absolute;inset:0;width:100%;height:60px}
 .bulbs{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);padding:0 6%}
 .bulb{display:flex;flex-direction:column;align-items:center;gap:2px}
 .bulb .cap{width:10px;height:9px;background:#56607f;border-radius:2px;margin-top:var(--y)}
 .bulb .glass{width:24px;height:32px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#2a3358;border:1px solid rgba(255,255,255,.15);transition:.5s}
-.bulb.on .glass{background:var(--c);box-shadow:0 0 18px 4px var(--c),0 0 40px 8px color-mix(in srgb,var(--c) 40%,transparent);animation:twinkle 2.4s ease-in-out infinite}
-.bulb .dig{font:700 15px "JetBrains Mono",monospace;color:var(--soft);height:20px}
-.bulb.on .dig{color:#fff}
+.bulb.on .glass{background:var(--c);box-shadow:0 0 18px 4px var(--c);animation:twinkle 2.4s ease-in-out infinite}
+.bulb .dig{font:700 15px "JetBrains Mono",monospace;color:#fff;height:20px}
 @keyframes twinkle{50%{filter:brightness(1.35)}}
-.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.pill{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
+.hud{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pill{background:rgba(255,255,255,.08);border:1px solid var(--edge);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:5px 14px;font-weight:800;font-size:15px;white-space:nowrap}
 .pill.time{font:700 18px "JetBrains Mono",monospace}
-.pill small{font:600 12px Nunito,sans-serif;color:var(--soft);margin-left:6px}
-.card{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid var(--edge);border-radius:24px;padding:24px 20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--night);background:var(--gold);border-radius:999px;padding:4px 12px;margin-bottom:10px}
-@media(max-width:480px){.card{padding:20px 14px}.sec{padding:14px 12px 12px}}
-.card h2{font-size:clamp(34px,8vw,50px);color:#fff;margin-bottom:12px}
+.pill.pen{color:#ffb3ba;font-size:13px}
+.warn{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#ffe2a0;margin:0 0 14px;text-align:center}
+.page{display:grid;gap:18px}
+@media(min-width:960px){.page{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}.page .story{position:sticky;top:16px}}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid var(--edge);border-radius:24px;padding:clamp(16px,2.4vw,26px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.story{padding:0;overflow:hidden}
+.story .scene{display:block;width:100%;height:auto;background:#16245a}
+.story .txt{padding:16px clamp(16px,2.2vw,22px) 20px}
+.story .chap{font-size:13px;font-weight:900;color:var(--gold);letter-spacing:.02em;margin-bottom:4px}
+.story p{margin:0;font-size:1.02em}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--night);background:var(--gold);border-radius:999px;padding:4px 12px;margin-bottom:10px}
+.card h2{font-size:clamp(32px,4.5vw,50px);color:#fff;margin-bottom:12px}
 .card p{margin:0 0 12px}
-.sec{margin-top:18px;border-radius:18px;padding:16px 16px 14px;border:1px solid var(--edge)}
-.sec h3{font-size:14px;font-weight:900;text-transform:none;display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--gold)}
-.mission{background:rgba(255,77,94,.10);border-color:rgba(255,77,94,.35)}
-.mission h3{color:#ff9aa4}
-.tool{background:rgba(94,231,255,.07);border-color:rgba(94,231,255,.30)}
-.tool h3{color:var(--teal)}
-.ask{background:rgba(255,207,90,.08);border-color:rgba(255,207,90,.35)}
-.cipher{font:700 clamp(20px,6vw,30px)/1.35 "JetBrains Mono",monospace;letter-spacing:.08em;text-align:center;padding:16px 10px;border-radius:14px;background:#050a1c;border:1px dashed rgba(94,231,255,.5);color:var(--teal);text-shadow:0 0 12px rgba(94,231,255,.6);margin:6px 0 4px;overflow-wrap:anywhere}
+.sec{margin-top:16px;border-radius:18px;padding:clamp(12px,2vw,18px);border:1px solid var(--edge)}
+.sec h3{font-size:14px;font-weight:900;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sec>p:last-child{margin-bottom:0}
+.tool{background:rgba(94,231,255,.07);border-color:rgba(94,231,255,.30)}.tool h3{color:var(--teal)}
+.mission{background:rgba(255,77,94,.10);border-color:rgba(255,77,94,.35)}.mission h3{color:#ff9aa4}
+.ask{background:rgba(255,207,90,.08);border-color:rgba(255,207,90,.35)}.ask h3{color:var(--gold)}
+.info{background:rgba(169,139,255,.10);border-color:rgba(169,139,255,.35)}.info h3{color:#cbb8ff}
+.alert{background:rgba(255,207,90,.12);border-color:rgba(255,207,90,.55)}.alert h3{color:var(--gold)}
+.cipher{font:700 clamp(20px,4vw,30px)/1.35 "JetBrains Mono",monospace;letter-spacing:.08em;text-align:center;padding:16px 10px;border-radius:14px;background:#050a1c;border:1px dashed rgba(94,231,255,.5);color:var(--teal);text-shadow:0 0 12px rgba(94,231,255,.6);margin:6px 0 4px;overflow-wrap:anywhere}
 .pairs{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;margin:10px 0 6px}
-.pairs span{display:flex;flex-direction:column;align-items:center;border-radius:8px;background:rgba(255,255,255,.06);padding:4px 0;font:700 14px/1.2 "JetBrains Mono",monospace}
-.pairs span em{font-style:normal;color:var(--teal)}
-.pairs span i{font-style:normal;font-size:10px;color:var(--soft)}
-.pairs span s{text-decoration:none;color:#fff}
+.pairs span{display:flex;flex-direction:column;align-items:center;border-radius:8px;background:rgba(255,255,255,.06);padding:4px 0;font:700 clamp(12px,1.6vw,15px)/1.2 "JetBrains Mono",monospace}
+.pairs em{font-style:normal;color:var(--teal)}.pairs i{font-style:normal;font-size:10px;color:var(--soft)}.pairs s{text-decoration:none;color:#fff}
 .legend{font-size:13px;color:var(--soft)}
-.ex{background:rgba(0,0,0,.25);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}
+.ex{background:rgba(0,0,0,.25);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:.94em}
 .ex code{color:var(--gold)}
 .weights{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0}
 .weights div{text-align:center;border-radius:10px;background:rgba(255,255,255,.07);padding:6px 0}
 .weights b{display:block;font:700 20px "JetBrains Mono",monospace;color:var(--teal)}
 .weights small{color:var(--soft);font-size:12px}
-.quote{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.06);border-radius:14px;padding:10px 12px;margin:0 0 8px}
-.quote .who{flex:none;font-weight:900;color:var(--gold);min-width:84px}
-.quote .tag{display:inline-block;font-size:12px;font-weight:800;color:var(--night);background:var(--green);border-radius:999px;padding:1px 8px;margin-left:4px}
+.quote{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;background:rgba(255,255,255,.06);border-radius:14px;padding:10px 12px;margin:0 0 8px}
+.quote .who{flex:none;font-weight:900;color:var(--gold);min-width:110px}
+.tag{display:inline-block;font-size:12px;font-weight:800;color:var(--night);background:var(--green);border-radius:999px;padding:1px 8px;margin-left:4px}
 table.tt{width:100%;border-collapse:separate;border-spacing:4px;font-size:14px;margin-top:6px}
 table.tt th{font-size:12px;color:var(--soft);font-weight:800;text-align:center}
 table.tt td{text-align:center;background:rgba(255,255,255,.06);border-radius:8px;padding:0}
 table.tt td.h{background:none;font-weight:800;text-align:left;padding-left:2px;color:#fff}
-table.tt button{width:100%;min-height:40px;border:0;background:none;font-weight:900;cursor:pointer;border-radius:8px}
+table.tt button{width:100%;min-height:42px;border:0;background:none;font-weight:900;cursor:pointer;border-radius:8px}
 table.tt button.v{background:rgba(61,220,151,.25);color:var(--green)}
 table.tt button.f{background:rgba(255,77,94,.22);color:var(--red)}
+table.tt button:disabled{cursor:default;opacity:1}
 table.tt td.n{font:700 16px "JetBrains Mono",monospace;color:var(--gold)}
-pre{background:#050a1c;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 14px;font-size:clamp(12px,3.3vw,16px);line-height:1.6;overflow-x:auto;margin:8px 0}
-pre .k{color:#ff8fa3}pre .s{color:#8ef0b8}pre .f{color:#ffd77a}pre .n{color:#9ccfff}pre .c{color:#7f8bb5}
-.formula{font:700 clamp(22px,6vw,30px) "JetBrains Mono",monospace;text-align:center;color:var(--gold);padding:10px;border-radius:12px;background:rgba(0,0,0,.25);margin:8px 0}
-.track{position:relative;height:56px;border-radius:12px;background:rgba(255,255,255,.06);overflow:hidden;margin:8px 0}
-.track .sled{position:absolute;left:4px;top:10px;font-size:30px;animation:sled 4s cubic-bezier(.55,0,1,.45) infinite}
-@keyframes sled{0%{left:2%}85%,100%{left:86%}}
-.track .marks{position:absolute;left:0;right:0;bottom:2px;display:flex;justify-content:space-between;padding:0 4%;font-size:11px;color:var(--soft)}
+pre{background:#050a1c;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;font-size:clamp(12.5px,1.4vw + 8px,16px);line-height:1.6;overflow-x:auto;margin:8px 0}
+pre .k{color:#ff8fa3}pre .f{color:#ffd77a}pre .n{color:#9ccfff}pre .c{color:#7f8bb5}pre .d{color:#8ef0b8}
+.formula{font:700 clamp(20px,3vw,30px) "JetBrains Mono",monospace;text-align:center;color:var(--gold);padding:10px;border-radius:12px;background:rgba(0,0,0,.25);margin:8px 0}
+.stack{display:grid;gap:6px;margin:8px 0;font:600 clamp(12.5px,1.3vw + 7px,15px) "JetBrains Mono",monospace}
+.stack div{border-radius:10px;padding:6px 10px;background:rgba(94,231,255,.10);border-left:4px solid var(--teal)}
+.stack div.base{background:rgba(61,220,151,.14);border-left-color:var(--green)}
+.stack div.up{background:rgba(255,207,90,.12);border-left-color:var(--gold)}
 .answer{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-.answer input{flex:1 1 190px;height:56px;border-radius:16px;border:2px solid var(--edge);background:rgba(5,10,28,.7);padding:0 16px;font:700 19px "JetBrains Mono",monospace;text-transform:uppercase;color:#fff}
+.answer input{flex:1 1 200px;height:56px;border-radius:16px;border:2px solid var(--edge);background:rgba(5,10,28,.7);padding:0 16px;font:700 19px "JetBrains Mono",monospace;text-transform:uppercase;color:#fff}
 .answer input::placeholder{color:#6f7aa3;text-transform:none;font-family:Nunito,sans-serif;font-weight:600}
 .answer input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .btn{height:56px;border:0;border-radius:16px;padding:0 24px;font-weight:900;font-size:17px;cursor:pointer;background:linear-gradient(180deg,#ff6b78,#e12d42);color:#fff;box-shadow:0 8px 24px rgba(225,45,66,.45)}
 .btn:active{transform:translateY(1px)}
 .btn.gold{background:linear-gradient(180deg,#ffe08a,#f2b632);color:#2a1a00;box-shadow:0 8px 24px rgba(242,182,50,.35)}
 .btn.ghost{background:transparent;border:2px solid var(--edge);box-shadow:none;color:var(--ink);height:48px;font-size:15px}
-.msg{min-height:26px;margin-top:10px;font-weight:800}
+.msg{min-height:24px;margin-top:10px;font-weight:800}
 .msg.no{color:#ff8a96}
 .hint{margin-top:12px;border-radius:14px;padding:12px 14px;background:rgba(61,220,151,.10);border:1px solid rgba(61,220,151,.4)}
 .shake{animation:sh .4s}
 @keyframes sh{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
 .center{text-align:center}
-.bigdig{font:900 clamp(90px,30vw,150px)/1 "JetBrains Mono",monospace;color:var(--gold);text-shadow:0 0 30px rgba(255,207,90,.6);margin:4px 0 8px}
-.rules{display:grid;gap:10px;margin:14px 0}
+.bigdig{font:900 clamp(90px,16vw,150px)/1 "JetBrains Mono",monospace;color:var(--gold);text-shadow:0 0 30px rgba(255,207,90,.6);margin:4px 0 8px}
+.rules{display:grid;gap:8px;margin:8px 0 0}
 .rules div{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.06);border-radius:14px;padding:10px 12px}
 .rules span{flex:none;font-size:22px;line-height:1.2}
+.rules p{margin:0}
 .topics{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .topics span{font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;background:rgba(94,231,255,.12);border:1px solid rgba(94,231,255,.35);color:var(--teal)}
+.diploma{background:linear-gradient(180deg,#fff8e6,#ffe9b8);color:#2a1a00;border-radius:22px;padding:clamp(18px,3vw,30px);text-align:center;border:6px double #c8922a;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.diploma .lab{font-size:13px;font-weight:900;color:#a0701a;letter-spacing:.04em}
+.diploma h2{font-size:clamp(34px,5vw,54px);color:#b3122a;margin:4px 0 8px}
+.diploma .team{font:900 clamp(24px,3.5vw,34px) Nunito,sans-serif;margin:4px 0 10px}
+.diploma .time{font:700 clamp(54px,9vw,96px)/1 "JetBrains Mono",monospace;color:#b3122a;margin:8px 0}
+.breakdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.breakdown div{background:rgba(255,255,255,.7);border-radius:12px;padding:8px 4px;font-size:13px;font-weight:800}
+.breakdown b{display:block;font:700 18px "JetBrains Mono",monospace}
+.sign{font-family:"Mountains of Christmas",cursive;font-size:28px;color:#7a4b10;margin-top:6px}
 .foot{margin-top:24px;text-align:center}
 .foot button{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;font-size:14px}
 .dlg{position:fixed;inset:0;background:rgba(3,6,18,.7);display:none;place-items:center;padding:16px;z-index:20}
 .dlg.show{display:grid}
-.dlg .card{max-width:420px;background:#141f4a}
-.tree{font-size:64px;line-height:1;margin-bottom:6px}
+.dlg .card{max-width:440px;background:#141f4a}
 </style>
 <main class="wrap" id="game">
-  <div class="lights" aria-hidden="true">
-    <svg class="wire" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M-2 4 Q10 18 20 10 T40 10 T60 10 T80 10 T102 4" fill="none" stroke="#56607f" stroke-width=".6"/></svg>
-    <div class="bulbs" id="bulbs"></div>
+  <div class="top">
+    <div class="lights" aria-hidden="true">
+      <svg class="wire" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M-2 4 Q10 18 20 10 T40 10 T60 10 T80 10 T102 4" fill="none" stroke="#56607f" stroke-width=".6"/></svg>
+      <div class="bulbs" id="bulbs"></div>
+    </div>
+    <div class="hud" id="hud" hidden>
+      <span class="pill" id="teamname"></span>
+      <span class="pill time" id="clock">00:00</span>
+      <span class="pill pen" id="pen" hidden></span>
+    </div>
+    <p class="warn" id="warn">⚠️ Non aggiornate e non chiudete questa pagina: potreste perdere i progressi.</p>
   </div>
-  <div class="hud" id="hud" hidden>
-    <span class="pill" id="teamname"></span>
-    <span class="pill time" id="clock">00:00</span>
-  </div>
-  <section class="card" id="screen"></section>
+  <div id="screen"></div>
   <div class="foot"><button id="reset" type="button">Ricomincia da capo</button></div>
 </main>
 
-<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="card"><h2 class="xmas">Ricominciare?</h2><p>Progressi, cifre e tempo della squadra verranno cancellati.</p><div class="answer"><button class="btn" id="yes" type="button">Sì, ricomincia</button><button class="btn ghost" id="no" type="button">Annulla</button></div></div></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="card"><h2 class="xmas">Ricominciare?</h2><p>Progressi, cifre, penalità e tempo della squadra verranno cancellati.</p><div class="answer"><button class="btn" id="yes" type="button">Sì, ricomincia</button><button class="btn ghost" id="no" type="button">Annulla</button></div></div></div>
 
 <!-- ================= PROIEZIONE (LIM) ================= -->
 <style>
-.proj{display:none;min-height:100vh;padding:3vh 4vw}
+.proj{display:none;min-height:100vh;padding:3vh 3vw;gap:2.4vw;max-width:1800px;margin:0 auto;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);align-items:center}
 body.p #game{display:none}body.p .proj{display:grid}
-.proj{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:4vw;align-items:center;max-width:1500px;margin:0 auto}
-.proj h1{font-size:clamp(40px,min(5.2vw,8.5vh),100px);color:#fff;text-shadow:0 4px 30px rgba(94,231,255,.35);margin:6px 0 1.6vh}
-.proj .lead{font-size:clamp(16px,min(1.55vw,2.9vh),27px);max-width:58ch;margin:0 0 2vh;color:#e3e8ff}
-.proj .chip{font-size:clamp(13px,1.1vw,18px)}
-.prules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vw;margin-bottom:1.6vh}
-.prules div{background:rgba(255,255,255,.07);border:1px solid var(--edge);border-radius:16px;padding:.7vw 1vw;font-size:clamp(14px,min(1.25vw,2.3vh),21px);line-height:1.4;display:flex;gap:.8vw;align-items:flex-start}
-.prules span{font-size:1.5em;line-height:1}
-.ptopics{display:flex;flex-wrap:wrap;gap:.6vw}
-.ptopics span{font-size:clamp(13px,1.1vw,18px);font-weight:800;border-radius:999px;padding:.3vw 1vw;background:rgba(94,231,255,.12);border:1px solid rgba(94,231,255,.35);color:var(--teal)}
-.side{display:grid;gap:2vh;justify-items:center}
-.tagcard{background:#fff;color:#0b1330;border-radius:24px;padding:1.4vw;width:min(100%,44vh);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.45);position:relative}
-.tagcard::before{content:"";position:absolute;top:-14px;left:50%;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px #fff}
+.proj h1{font-size:clamp(38px,min(4.6vw,8vh),92px);color:#fff;text-shadow:0 4px 30px rgba(94,231,255,.35);margin:6px 0 1.4vh}
+.proj .lead{font-size:clamp(15px,min(1.3vw,2.6vh),24px);margin:0 0 1.6vh;color:#e3e8ff}
+.proj .chip{font-size:clamp(12px,1vw,17px)}
+.prules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8vw}
+.prules div{background:rgba(255,255,255,.07);border:1px solid var(--edge);border-radius:14px;padding:.6vw .9vw;font-size:clamp(13px,min(1.05vw,2.1vh),19px);line-height:1.35;display:flex;gap:.6vw;align-items:flex-start}
+.prules span{font-size:1.4em;line-height:1}
+.pcol{display:grid;gap:2.2vh;justify-items:center}
+.tagcard{background:#fff;color:#0b1330;border-radius:22px;padding:1.2vw;width:min(100%,40vh);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.45);position:relative}
+.tagcard::before{content:"";position:absolute;top:-12px;left:50%;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px #fff}
 .tagcard svg{width:100%;height:auto;display:block}
-.tagcard .mono{font-size:clamp(11px,.9vw,15px);color:#5b6690;margin-top:8px;overflow-wrap:anywhere}
-.tagcard h3{font-size:clamp(16px,1.4vw,24px);font-weight:900;margin-bottom:8px}
-.ring{position:relative;width:min(100%,25vh);aspect-ratio:1}
+.tagcard .mono{font-size:clamp(10px,.8vw,14px);color:#5b6690;margin-top:6px;overflow-wrap:anywhere}
+.tagcard h3{font-size:clamp(15px,1.2vw,22px);font-weight:900;margin-bottom:6px}
+.ring{position:relative;width:min(100%,24vh);aspect-ratio:1}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring .t{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-.ring b{display:block;font:700 clamp(30px,5vh,60px)/1 "JetBrains Mono",monospace}
-.ring small{color:var(--soft);font-size:clamp(12px,1vw,16px);font-weight:800}
+.ring b{display:block;font:700 clamp(26px,4.6vh,56px)/1 "JetBrains Mono",monospace}
+.ring small{color:var(--soft);font-size:clamp(11px,1.6vh,15px);font-weight:800}
 .pbtn{display:flex;gap:10px;justify-content:center}
-@media(max-width:900px){.proj{grid-template-columns:1fr}.prules{grid-template-columns:1fr}}
+.pbtn .btn{height:clamp(40px,6vh,56px)}
+.lock{width:100%;background:linear-gradient(160deg,#2b1a10,#4a2c18);border:3px solid #c8922a;border-radius:24px;padding:1.4vw;box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 0 40px rgba(0,0,0,.4)}
+.lock h3{font-family:"Mountains of Christmas",cursive;font-size:clamp(24px,2.4vw,42px);color:var(--gold);text-align:center;margin-bottom:.4vh}
+.lock p{margin:0 0 1.2vh;text-align:center;color:#f3dcb8;font-size:clamp(12px,min(1vw,2vh),17px)}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6vw;margin-bottom:1.2vh}
+.slots span{aspect-ratio:3/4;border-radius:12px;background:#0b0f22;border:2px solid #6b4a22;display:grid;place-items:center;font:700 clamp(24px,min(3vw,6vh),56px) "JetBrains Mono",monospace;color:var(--gold);text-shadow:0 0 14px rgba(255,207,90,.7)}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6vw}
+.keys button{height:clamp(38px,7vh,70px);border-radius:14px;border:0;background:linear-gradient(180deg,#f2e3c6,#d8c19a);color:#2a1a00;font:800 clamp(18px,min(1.8vw,3.6vh),32px) Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 0 #8a6a3a}
+.keys button:active{transform:translateY(3px);box-shadow:0 1px 0 #8a6a3a}
+.keys .ok{background:linear-gradient(180deg,#5ef0a8,#22b371);color:#032}
+.keys .del{background:linear-gradient(180deg,#ff8a96,#e12d42);color:#fff}
+.lock .msg{text-align:center;min-height:2.6vh;margin-top:1vh;font-size:clamp(13px,min(1.1vw,2.2vh),19px)}
+.lock.bad{animation:sh .45s}
+@media(max-width:1000px){.proj{grid-template-columns:1fr;align-items:start}.prules{grid-template-columns:1fr}}
+/* vittoria a tutto schermo */
+.win{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:radial-gradient(circle at 40% 45%,#3a3170 0%,#0b1233 55%,#050916 100%);padding:3vh 3vw}
+.win.show{display:grid}
+.win .box{width:min(100%,1200px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:3vw;align-items:center}
+.win .scene{width:100%;height:auto;border-radius:24px;box-shadow:0 30px 90px rgba(0,0,0,.6);display:block}
+.win h2{font-size:clamp(44px,5.5vw,104px);color:var(--gold);text-shadow:0 0 30px rgba(255,207,90,.6);margin-bottom:2vh}
+.win p{font-size:clamp(16px,1.6vw,28px);margin:0 0 2vh}
+.win .code{font:700 clamp(36px,4.5vw,80px) "JetBrains Mono",monospace;letter-spacing:.2em;color:#fff;margin-bottom:2vh}
+@media(max-width:900px){.win .box{grid-template-columns:1fr}}
 </style>
 <section class="proj" id="proiezione">
   <div>
     <span class="chip">🎄 Escape room di Natale · 4T</span>
-    <h1 class="xmas">Il server del Polo Nord è bloccato!</h1>
-    <p class="lead">Stanotte <b>NORD-1</b>, il server che gestisce le consegne di Babbo Natale, si è bloccato. L'elfo informatico è già partito per le ferie e ha lasciato <b>cinque enigmi</b>: ognuno nasconde una cifra della password che fa ripartire le slitte.</p>
+    <h1 class="xmas">Aiutiamo Babbo Natale!</h1>
+    <p class="lead">Babbo Natale ha cambiato la combinazione del <b>Grande Magazzino dei Regali</b>… e non la ricorda più! L'elfo informatico Bit l'ha nascosta in <b>cinque enigmi</b>. Voi siete la sua squadra di elfi: trovate le cinque cifre e aprite il magazzino prima della partenza della slitta.</p>
     <div class="prules">
-      <div><span>👥</span>Squadre da 4-5 persone, un telefono per squadra</div>
-      <div><span>📱</span>Inquadrate il QR e registrate il nome della squadra</div>
-      <div><span>💡</span>Ogni enigma ha una spiegazione dello strumento da usare</div>
-      <div><span>⏱️</span>Ogni aiuto costa 2 minuti di penalità</div>
-      <div><span>🔓</span>Ogni risposta giusta accende una lucina e sblocca una cifra</div>
-      <div><span>🏆</span>Vince la squadra con il tempo finale più basso</div>
+      <div><span>👥</span>Squadre da 4-5 elfi, un telefono per squadra</div>
+      <div><span>📱</span>Inquadrate il QR e registrate la squadra</div>
+      <div><span>📖</span>Ogni enigma spiega prima lo strumento da usare</div>
+      <div><span>❌</span>Ogni risposta sbagliata: +30 secondi</div>
+      <div><span>💡</span>Ogni aiuto richiesto: +2 minuti</div>
+      <div><span>⚠️</span>Non aggiornate la pagina sul telefono!</div>
     </div>
-    <div class="ptopics"><span>Cifrario di Cesare</span><span>Sistema binario</span><span>Logica</span><span>Moto accelerato</span><span>Python</span></div>
   </div>
-  <div class="side">
+  <div class="pcol">
     <div class="tagcard"><h3>Inquadra per giocare</h3><div id="qrbox"></div><div class="mono" id="qrurl"></div></div>
     <div class="ring">
       <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="8"/><circle id="arc" cx="60" cy="60" r="54" fill="none" stroke="#ffcf5a" stroke-width="8" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="0"/></svg>
@@ -193,7 +229,29 @@ body.p #game{display:none}body.p .proj{display:grid}
     </div>
     <div class="pbtn"><button class="btn gold" id="pgo" type="button">Avvia</button><button class="btn ghost" id="prst" type="button">Azzera</button></div>
   </div>
+  <div class="pcol">
+    <div class="lock" id="lock">
+      <h3>Il portone del magazzino</h3>
+      <p>La squadra che ha trovato la combinazione viene alla LIM e la inserisce qui.</p>
+      <div class="slots" id="slots"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="keys" id="keys"></div>
+      <div class="msg" id="lmsg"></div>
+    </div>
+  </div>
 </section>
+
+<div class="win" id="win" role="dialog" aria-modal="true" aria-label="Magazzino aperto">
+  <div class="box">
+    <div id="winscene"></div>
+    <div>
+      <h2 class="xmas">Il magazzino è aperto!</h2>
+      <div class="code">75263</div>
+      <p>Il portone si spalanca e una luce dorata illumina migliaia di regali. Babbo Natale ringrazia i suoi elfi: grazie a voi le consegne partiranno in tempo.</p>
+      <p class="xmas" style="font-size:clamp(26px,2.6vw,46px);color:#fff">Buon Natale e buone vacanze, 4T!</p>
+      <button class="btn gold" id="wclose" type="button">Chiudi</button>
+    </div>
+  </div>
+</div>
 
 <script>
 /*!
@@ -3399,16 +3457,39 @@ var qrcode = function() {
 }));
 
 </script>
+
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
-/* ---------- neve ---------- */
-const cv=document.getElementById('snow'),cx=cv.getContext('2d');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W,H,F=[];
-function size(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;const n=Math.round(Math.min(160,innerWidth/7));F=Array.from({length:n},()=>flake(true))}
-function flake(any){const z=Math.random();return{x:Math.random()*W,y:any?Math.random()*H:-10,r:(0.6+z*2.6)*devicePixelRatio,v:(0.3+z*1.2)*devicePixelRatio,s:Math.random()*6.28,a:0.35+z*0.6}}
-function snow(){cx.clearRect(0,0,W,H);for(const f of F){f.y+=f.v;f.s+=0.01;f.x+=Math.sin(f.s)*0.4*devicePixelRatio;if(f.y>H+10)Object.assign(f,flake(false));cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fillStyle=`rgba(255,255,255,${f.a})`;cx.fill()}if(!reduce)requestAnimationFrame(snow)}
-addEventListener('resize',size);size();snow();
+/* ---------- neve ---------- */
+{const cv=document.getElementById('snow'),cx=cv.getContext('2d');let W,H,F=[];
+const flake=any=>{const z=Math.random();return{x:Math.random()*W,y:any?Math.random()*H:-10,r:(0.6+z*2.6)*devicePixelRatio,v:(0.3+z*1.2)*devicePixelRatio,s:Math.random()*6.28,a:0.35+z*0.6}};
+const size=()=>{W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;F=Array.from({length:Math.round(Math.min(170,innerWidth/7))},()=>flake(true))};
+const draw=()=>{cx.clearRect(0,0,W,H);for(const f of F){f.y+=f.v;f.s+=0.01;f.x+=Math.sin(f.s)*0.4*devicePixelRatio;if(f.y>H+10)Object.assign(f,flake(false));cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fillStyle=`rgba(255,255,255,${f.a})`;cx.fill()}if(!reduce)requestAnimationFrame(draw)};
+addEventListener('resize',size);size();draw();}
+
+/* ---------- illustrazioni (SVG disegnati in codice) ---------- */
+const STARS=[[22,20],[60,48],[96,14],[140,36],[188,12],[230,44],[276,18],[318,40],[362,16],[384,52],[44,82],[300,70],[120,70]].map(([x,y],i)=>`<circle class="star" cx="${x}" cy="${y}" r="${i%3?1.2:1.8}" fill="#fff" opacity="${i%2?.6:.9}"/>`).join('');
+const base=(u,inner,label,glow='')=>`<svg class="scene" viewBox="0 0 400 250" role="img" aria-label="${label}"><defs><linearGradient id="sk${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101c4d"/><stop offset="1" stop-color="#3b4f9c"/></linearGradient><radialGradient id="gl${u}"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></radialGradient></defs><rect width="400" height="250" fill="url(#sk${u})"/>${STARS}<circle cx="345" cy="45" r="16" fill="#fff6d8"/><circle cx="352" cy="40" r="14" fill="url(#sk${u})"/>${glow}<path d="M0 205 Q100 188 200 198 T400 192 V250 H0Z" fill="#e9f0ff"/><path d="M0 222 Q120 210 240 220 T400 214 V250 H0Z" fill="#d6e2fb"/>${inner}</svg>`;
+const santa=(x,y,s=1,cls='')=>`<g class="${cls}"><g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="-27" cy="-50" rx="8" ry="17" fill="#c81e30" transform="rotate(25 -27 -50)"/><ellipse cx="27" cy="-50" rx="8" ry="17" fill="#c81e30" transform="rotate(-25 27 -50)"/><circle cx="-33" cy="-37" r="5" fill="#fff"/><circle cx="33" cy="-37" r="5" fill="#fff"/><ellipse cx="0" cy="-38" rx="28" ry="32" fill="#d62839"/><rect x="-3" y="-70" width="6" height="58" fill="#fff" opacity=".9"/><rect x="-28" y="-36" width="56" height="9" fill="#2b2b2b"/><rect x="-7" y="-38" width="14" height="13" rx="2" fill="none" stroke="#ffcf5a" stroke-width="3"/><rect x="-24" y="-8" width="17" height="10" rx="4" fill="#2b2b2b"/><rect x="7" y="-8" width="17" height="10" rx="4" fill="#2b2b2b"/><circle cx="0" cy="-82" r="16" fill="#f6c9a8"/><path d="M-17 -82 Q-19 -52 0 -48 Q19 -52 17 -82 Q9 -72 0 -75 Q-9 -72 -17 -82Z" fill="#fff"/><path d="M-9 -76 Q0 -70 9 -76 Q0 -73 -9 -76Z" fill="#eee"/><circle cx="-6" cy="-86" r="2" fill="#2b2b2b"/><circle cx="6" cy="-86" r="2" fill="#2b2b2b"/><circle cx="0" cy="-80" r="3.2" fill="#e98a8a"/><path d="M-17 -93 Q-2 -126 26 -106 L19 -97 Q0 -101 -17 -93Z" fill="#d62839"/><rect x="-19" y="-97" width="38" height="8" rx="4" fill="#fff"/><circle cx="27" cy="-106" r="5" fill="#fff"/></g></g>`;
+const elf=(x,y,s=1,c='#2e9e5b',cls='')=>`<g class="${cls}"><g transform="translate(${x} ${y}) scale(${s})"><path d="M-13 0 L-9 -30 H9 L13 0Z" fill="${c}"/><rect x="-13" y="-14" width="26" height="4" fill="#ffcf5a"/><rect x="-12" y="-3" width="10" height="5" rx="2" fill="#5a3a22"/><rect x="2" y="-3" width="10" height="5" rx="2" fill="#5a3a22"/><path d="M-11 -42 L-19 -50 L-9 -37Z M11 -42 L19 -50 L9 -37Z" fill="#f6c9a8"/><circle cx="0" cy="-40" r="11" fill="#f6c9a8"/><circle cx="-4" cy="-41" r="1.6" fill="#222"/><circle cx="4" cy="-41" r="1.6" fill="#222"/><path d="M-4 -36 Q0 -32.5 4 -36" stroke="#a33" fill="none" stroke-width="1.5"/><path d="M-12 -47 L12 -47 L3 -74Z" fill="${c}"/><rect x="-13" y="-50" width="26" height="5" rx="2.5" fill="#fff"/><circle cx="3" cy="-74" r="3.5" fill="#ffcf5a"/></g></g>`;
+const gift=(x,y,w,h,c,r='#ffcf5a',cls='')=>`<g class="${cls}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${c}"/><rect x="${x+w/2-2.5}" y="${y}" width="5" height="${h}" fill="${r}"/><rect x="${x}" y="${y+h/2-2.5}" width="${w}" height="5" fill="${r}"/><path d="M${x+w/2} ${y} q-9 -10 -12 -2 q4 5 12 2 q9 -10 12 -2 q-4 5 -12 2" fill="none" stroke="${r}" stroke-width="2.5"/></g>`;
+const deer=(x,y,s,n,col,flip=false)=>`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})"><rect x="-22" y="-24" width="5" height="24" fill="#6e4224"/><rect x="-12" y="-24" width="5" height="24" fill="#7a4b2a"/><rect x="10" y="-24" width="5" height="24" fill="#6e4224"/><rect x="19" y="-24" width="5" height="24" fill="#7a4b2a"/><ellipse cx="0" cy="-32" rx="28" ry="14" fill="#9b6236"/><ellipse cx="-27" cy="-36" rx="5" ry="4" fill="#fff"/><path d="M16 -38 L26 -60 L36 -56 L28 -34Z" fill="#9b6236"/><ellipse cx="35" cy="-62" rx="12" ry="8" fill="#9b6236"/><circle cx="46" cy="-62" r="3.6" fill="#e63946"/><circle cx="34" cy="-65" r="1.7" fill="#222"/><path d="M30 -68 L26 -84 M27 -78 L19 -82 M37 -68 L41 -84 M40 -78 L48 -82" stroke="#d9b07a" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M21 -46 L33 -42" stroke="${col}" stroke-width="5" stroke-linecap="round"/><g transform="scale(${flip?-1:1} 1)"><circle cx="${flip?-27:27}" cy="-35" r="7.5" fill="#ffcf5a" stroke="#a0701a"/><text x="${flip?-27:27}" y="-31.5" font-size="10" font-weight="900" text-anchor="middle" fill="#2a1a00" font-family="Nunito,sans-serif">${n}</text></g></g>`;
+const barn=(open,u)=>`<g><rect x="110" y="92" width="180" height="110" fill="#8c3b2a"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<line x1="110" x2="290" y1="${104+i*12}" y2="${104+i*12}" stroke="#6f2c1f" stroke-width="1.5"/>`).join('')}<path d="M98 96 L200 40 L302 96Z" fill="#6f2c1f"/><path d="M92 98 L200 34 L308 98 L300 104 L200 46 L100 104Z" fill="#f4f8ff"/><circle cx="200" cy="74" r="12" fill="#ffcf5a" stroke="#a0701a" stroke-width="2"/><text x="200" y="78.5" font-size="12" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" fill="#6f2c1f">★</text>
+${open?`<rect x="160" y="120" width="80" height="82" fill="#ffe9a8"/><circle cx="200" cy="165" r="70" fill="url(#gl${u})"/>`:`<rect x="160" y="120" width="80" height="82" fill="#5b2418"/>`}
+<g class="doorL"><rect x="160" y="120" width="40" height="82" fill="#a5523a" stroke="#4d1c12" stroke-width="2"/><path d="M162 122 L198 200 M198 122 L162 200" stroke="#4d1c12" stroke-width="2"/></g><g class="doorR"><rect x="200" y="120" width="40" height="82" fill="#a5523a" stroke="#4d1c12" stroke-width="2"/><path d="M202 122 L238 200 M238 122 L202 200" stroke="#4d1c12" stroke-width="2"/></g>
+${open?'':`<rect x="182" y="150" width="36" height="22" rx="4" fill="#1b1f33" stroke="#ffcf5a" stroke-width="1.5"/>${[0,1,2,3,4].map(i=>`<rect x="${185+i*6.4}" y="156" width="4.6" height="10" rx="1" fill="#ff4d5e"/>`).join('')}`}</g>`;
+const SC={
+ intro:u=>base(u,`${barn(false,u)}${santa(70,212,1)}<text x="96" y="104" font-size="30" font-weight="900" fill="#ffcf5a" font-family="Nunito,sans-serif">?</text>${elf(315,212,1,'#2e9e5b')}${elf(350,214,.9,'#3c84b3')}`,'Babbo Natale davanti al magazzino chiuso con due elfi'),
+ cesare:u=>base(u,`<rect x="40" y="50" width="250" height="160" fill="#a5523a" stroke="#4d1c12" stroke-width="3"/><path d="M45 55 L285 205 M285 55 L45 205" stroke="#4d1c12" stroke-width="3"/><g transform="rotate(-4 165 120)"><rect x="80" y="82" width="170" height="78" fill="#fff8e6" stroke="#c8b48a"/><circle cx="165" cy="86" r="4" fill="#d62839"/><text x="165" y="110" font-size="12" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" fill="#193650">OD SULPD FLIUD</text><text x="165" y="130" font-size="12" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" fill="#193650">H VHWWH</text><text x="235" y="152" font-size="10" text-anchor="end" font-family="Nunito,sans-serif" font-style="italic" fill="#697a88">– Bit</text></g>${elf(335,212,1.2,'#2e9e5b')}<circle cx="305" cy="150" r="13" fill="none" stroke="#5a3a22" stroke-width="4"/><circle cx="305" cy="150" r="11" fill="#bfe6ff" opacity=".5"/><line x1="314" y1="160" x2="326" y2="172" stroke="#5a3a22" stroke-width="5" stroke-linecap="round"/>`,'Un elfo con la lente davanti al biglietto in codice'),
+ binario:u=>base(u,`${[[70,'#b8864b'],[150,'#c99a5c'],[240,'#b8864b']].map(([x,c],i)=>`<path d="M${x-34} 204 Q${x-44} 150 ${x-14} 128 L${x+14} 128 Q${x+44} 150 ${x+34} 204Z" fill="${c}"/><path d="M${x-16} 128 Q${x} 118 ${x+16} 128" stroke="#7a4b2a" stroke-width="4" fill="none"/>${gift(x-10,110,20,16,['#d62839','#2e9e5b','#3c84b3'][i])}`).join('')}<g transform="rotate(-8 150 170)"><rect x="118" y="158" width="64" height="26" rx="4" fill="#fff8e6" stroke="#c8b48a"/><text x="150" y="176" font-size="15" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" fill="#b3122a">11001</text></g>${elf(330,212,1.15,'#3c84b3')}<text x="330" y="118" font-size="16" font-weight="900" fill="#5ee7ff" text-anchor="middle" font-family="JetBrains Mono,monospace">0 1</text>`,'Tre sacchi di regali, uno con l\'etichetta 11001'),
+ renne:u=>base(u,`${deer(80,206,1,4,'#3c84b3')}${deer(200,206,1,9,'#2e9e5b')}${deer(320,206,1,2,'#d62839',true)}<ellipse cx="262" cy="214" rx="22" ry="5" fill="#fff" stroke="#c8b48a"/>${[[252,211],[260,209],[270,212],[266,215]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#a0701a"/>`).join('')}<text x="262" y="196" font-size="11" text-anchor="middle" font-weight="900" fill="#ffcf5a" font-family="Nunito,sans-serif">briciole!</text>`,'Tre renne con il numero sul collare e un piatto di briciole'),
+ slitta:u=>base(u,`<rect x="0" y="196" width="400" height="10" fill="#c8d6f5"/>${[0,1,2,3,4,5,6].map(i=>`<line x1="${30+i*55}" x2="${30+i*55}" y1="193" y2="209" stroke="#6b7bb8" stroke-width="2"/><text x="${30+i*55}" y="222" font-size="10" text-anchor="middle" fill="#3b4f9c" font-weight="800" font-family="Nunito,sans-serif">${i} s</text>`).join('')}<g class="sled"><path d="M170 150 H270 Q292 150 292 128 L292 110 H276 L270 140 H182 L176 120 H160 Z" fill="#d62839"/><path d="M160 172 H285 Q300 172 300 160" stroke="#ffcf5a" stroke-width="4" fill="none"/><line x1="185" y1="150" x2="185" y2="172" stroke="#ffcf5a" stroke-width="3"/><line x1="260" y1="150" x2="260" y2="172" stroke="#ffcf5a" stroke-width="3"/>${santa(225,142,.55)}${gift(186,118,18,16,'#2e9e5b')}</g>${[0,1,2].map(i=>`<line x1="${100-i*20}" x2="${150-i*20}" y1="${132+i*14}" y2="${132+i*14}" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>`).join('')}<text x="372" y="98" font-size="13" text-anchor="end" font-weight="900" fill="#ffcf5a" font-family="JetBrains Mono,monospace">a = 2 m/s²</text>`,'La slitta di Babbo Natale in pista per la prova di decollo'),
+ ricorsione:u=>base(u,`${[0,1,2,3,4,5].map(i=>`<rect x="22" y="${196-(i+1)*24}" width="120" height="4" fill="#6f2c1f"/>${gift(30+i*4,196-(i+1)*24-16,16,16,['#d62839','#2e9e5b','#3c84b3','#a98bff','#ffcf5a','#ff8fa3'][i],'#fff')}<text x="134" y="${196-(i+1)*24-4}" font-size="10" text-anchor="end" fill="#fff" font-weight="800" font-family="JetBrains Mono,monospace">${i}</text>`).join('')}<rect x="168" y="58" width="190" height="122" rx="8" fill="#0b1330" stroke="#9aa7d8" stroke-width="4"/><rect x="250" y="180" width="26" height="16" fill="#9aa7d8"/><rect x="230" y="194" width="66" height="6" rx="3" fill="#9aa7d8"/><text font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700"><tspan x="180" y="80" fill="#ff8fa3">def</tspan><tspan fill="#ffd77a"> regali</tspan><tspan fill="#fff">(n):</tspan><tspan x="190" y="98" fill="#ff8fa3">if</tspan><tspan fill="#fff"> n == 0:</tspan><tspan x="200" y="116" fill="#8ef0b8">return 3</tspan><tspan x="190" y="134" fill="#ff8fa3">else</tspan><tspan fill="#fff">:</tspan><tspan x="200" y="152" fill="#8ef0b8">return …</tspan></text>${elf(372,212,.95,'#a98bff')}`,'Gli scaffali del magazzino e il monitor dell\'elfo Bit con una funzione Python'),
+ codice:u=>base(u,`<rect x="100" y="40" width="200" height="160" rx="16" fill="#2b1a10" stroke="#c8922a" stroke-width="4"/><text x="200" y="66" font-size="14" text-anchor="middle" fill="#ffcf5a" font-weight="900" font-family="Nunito,sans-serif">MAGAZZINO REGALI</text>${[0,1,2,3,4].map(i=>`<rect x="${118+i*34}" y="78" width="28" height="36" rx="5" fill="#0b0f22" stroke="#6b4a22" stroke-width="2"/><circle cx="${132+i*34}" cy="96" r="7" fill="${['#ff4d5e','#ffcf5a','#3ddc97','#5ee7ff','#a98bff'][i]}" opacity=".9"/>`).join('')}${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${150+c*36}" y="${124+r*24}" width="28" height="18" rx="4" fill="#e8d6b4"/>`).join('')).join('')}${elf(52,212,1.1,'#2e9e5b')}${santa(352,212,.85)}`,'La tastiera del portone con cinque lucine accese'),
+ win:u=>base(u,`${barn(true,u)}<g class="gifts">${gift(168,182,20,18,'#2e9e5b','#ffcf5a','g')}${gift(192,176,22,24,'#3c84b3','#fff','g')}${gift(216,184,18,16,'#a98bff','#ffcf5a','g')}${gift(140,190,18,14,'#d62839','#fff','g')}${gift(244,188,18,14,'#ffcf5a','#d62839','g')}</g>${santa(70,212,1,'santa')}${elf(320,212,1,'#2e9e5b','elfA')}${elf(355,214,.9,'#3c84b3','elfB')}${[[60,60],[120,40],[280,40],[340,90]].map(([x,y])=>`<g class="spark"><path d="M${x} ${y-8} L${x+2} ${y-2} L${x+8} ${y} L${x+2} ${y+2} L${x} ${y+8} L${x-2} ${y+2} L${x-8} ${y} L${x-2} ${y-2}Z" fill="#ffcf5a"/></g>`).join('')}`,'Il magazzino aperto con i regali, Babbo Natale e gli elfi che festeggiano')
+};
+let uid=0;const scene=k=>SC[k](++uid);
 
 /* ---------- dati del gioco ---------- */
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -3416,158 +3497,187 @@ const fnv=s=>{let h=0x811c9dc5;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(
 const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const PAIRS=[...AB].map((c,i)=>`<span><em>${AB[(i+3)%26]}</em><i>↓</i><s>${c}</s></span>`).join('');
 const COLORS=['#ff4d5e','#ffcf5a','#3ddc97','#5ee7ff','#a98bff'];
+const INTRO={chap:'Prologo · Il magazzino chiuso',sc:'intro',txt:'Polo Nord, 21 dicembre. Per proteggere i regali dai curiosi, Babbo Natale ha cambiato la combinazione del <b>Grande Magazzino dei Regali</b>… e adesso non la ricorda più! L\'elfo informatico <b>Bit</b> l\'aveva nascosta in cinque indizi prima di partire per le vacanze. Voi siete la sua squadra di elfi: ritrovate le cinque cifre e aprite il magazzino prima della partenza della slitta.'};
+const CODE={chap:'Epilogo · Il portone',sc:'codice',txt:'Le cinque lucine sono accese! Davanti al portone del magazzino Babbo Natale vi passa la tastiera e incrocia le dita: tocca a voi.'};
+const WIN={chap:'Fine · Missione compiuta',sc:'win',txt:'Clic! Il portone si spalanca e una luce dorata illumina migliaia di pacchi. Babbo Natale vi abbraccia uno per uno: grazie a voi i regali partiranno in tempo.'};
 const E=[
-{lab:'Enigma 1 di 5 · Crittografia',t:'Il messaggio cifrato',
- mission:`<p>Sul monitor dell'elfo è rimasto questo messaggio. È scritto con il <b>cifrario di Cesare</b> con <b>chiave 3</b>.</p><div class="cipher">OD SULPD FLIUD H VHWWH</div>`,
+{chap:'Capitolo 1 · Il biglietto sulla porta',sc:'cesare',story:'Sul portone del magazzino c\'è un biglietto firmato da Bit. È scritto in codice: Bit adora il metodo che Giulio Cesare usava per i suoi messaggi segreti.',
+ lab:'Enigma 1 di 5 · Crittografia',t:'Il messaggio cifrato',
  tool:`<h3>🔐 Lo strumento: il cifrario di Cesare</h3>
  <p>È uno dei metodi di crittografia più antichi: Giulio Cesare lo usava per i messaggi militari. Ogni lettera viene <b>sostituita con quella che si trova un certo numero di posizioni più avanti</b> nell'alfabeto. Quel numero si chiama <b>chiave</b>.</p>
- <p>Con chiave 3: A diventa D, B diventa E, C diventa F… Arrivati in fondo l'alfabeto ricomincia: X diventa A, Y diventa B, Z diventa C. Si usa l'alfabeto internazionale di 26 lettere (con J, K, W, X, Y).</p>
+ <p>Con chiave 3: A diventa D, B diventa E, C diventa F… Arrivati in fondo l'alfabeto ricomincia: X diventa A, Y diventa B, Z diventa C. Si usa l'alfabeto internazionale di 26 lettere.</p>
  <div class="ex">Esempio: <code>CIAO</code> cifrato con chiave 3 diventa <code>FLDR</code>.</div>
- <p><b>Per decifrare</b> si fa il percorso inverso: ogni lettera torna <b>indietro</b> di 3 posizioni. Questa tabella vi aiuta: in alto la lettera cifrata, in basso la lettera in chiaro.</p>
- <div class="pairs">${PAIRS}</div><div class="legend">In alto la lettera cifrata, in basso la lettera originale.</div>`,
+ <p><b>Per decifrare</b> si fa il percorso inverso: ogni lettera torna <b>indietro</b> di 3 posizioni. In alto la lettera cifrata, in basso la lettera in chiaro:</p>
+ <div class="pairs">${PAIRS}</div>`,
+ mission:`<p>Il biglietto di Bit è cifrato con il <b>cifrario di Cesare</b> con <b>chiave 3</b>:</p><div class="cipher">OD SULPD FLIUD H VHWWH</div>`,
  ask:'Decifrate il messaggio e scrivete <b>la cifra</b> che contiene (va bene anche il messaggio intero).',ph:'La cifra o il messaggio',
  h:['320ca3f6','14582ff0','36f2ea4a','f3c97610'],d:'7',why:'Il messaggio decifrato è «LA PRIMA CIFRA E SETTE».',
  hint:'La prima parola, <b>OD</b>, diventa <b>LA</b>. Continuate così: S→P, U→R, L→I, P→M, D→A… La cifra è scritta in lettere nell\'ultima parola.'},
-{lab:'Enigma 2 di 5 · Sistemi di numerazione',t:'Il sacco dei regali',
- mission:`<p>Sul sacco dei regali per la 4T c'è un'etichetta. L'elfo informatico conta solo in <b>base 2</b>:</p><div class="cipher">11001</div>`,
+{chap:'Capitolo 2 · La stanza dei sacchi',sc:'binario',story:'La prima cifra c\'è! Babbo Natale vi accompagna nella stanza dei sacchi. Su uno c\'è un\'etichetta strana, fatta solo di 0 e di 1: Bit conta come i computer.',
+ lab:'Enigma 2 di 5 · Sistemi di numerazione',t:'Il sacco dei regali',
  tool:`<h3>💻 Lo strumento: il sistema binario</h3>
  <p>Il sistema <b>binario</b> (base 2) usa solo due cifre, <b>0 e 1</b>: è la lingua dei computer, dove ogni bit è un interruttore spento o acceso.</p>
  <p>Come nel sistema decimale conta la <b>posizione</b> della cifra, ma qui ogni posizione vale <b>il doppio</b> di quella alla sua destra:</p>
  <div class="weights"><div><b>16</b><small>2⁴</small></div><div><b>8</b><small>2³</small></div><div><b>4</b><small>2²</small></div><div><b>2</b><small>2¹</small></div><div><b>1</b><small>2⁰</small></div></div>
  <p>Per passare al decimale si <b>sommano i valori delle posizioni in cui c'è un 1</b>; le posizioni con 0 non contano.</p>
  <div class="ex">Esempio: <code>01101</code> = 8 + 4 + 1 = <code>13</code></div>`,
+ mission:`<p>L'etichetta sul sacco dei regali per la 4T indica il numero dei pacchi, scritto in <b>base 2</b>:</p><div class="cipher">11001</div>`,
  ask:'<b>Quanti regali ci sono nel sacco?</b> Scrivete il numero in base 10. La cifra del codice sarà l\'ultima cifra del risultato.',ph:'Numero in base 10',
  h:['88f291a0','1e4623a2'],d:'5',why:'11001 = 16 + 8 + 1 = 25 regali: la cifra è 5.',
  hint:'In 11001 gli 1 si trovano nelle posizioni che valgono <b>16, 8 e 1</b>.'},
-{lab:'Enigma 3 di 5 · Logica',t:'Chi ha mangiato i biscotti?',
- mission:`<p>Qualcuno ha mangiato i biscotti lasciati per Babbo Natale. Le sospettate sono tre renne e si sa che <b>solo una di loro dice la verità</b>.</p>
+{chap:'Capitolo 3 · Il mistero dei biscotti',sc:'renne',story:'Mentre contate i pacchi si sente un rumore di briciole: qualcuno ha mangiato i biscotti preparati per Babbo Natale! Bit ha scritto che la terza cifra è sul collare della colpevole.',
+ lab:'Enigma 3 di 5 · Logica',t:'Chi ha mangiato i biscotti?',
+ tool:`<h3>🧠 Lo strumento: il ragionamento per ipotesi</h3>
+ <p>Quando alcune frasi sono vere e altre false conviene <b>fare un'ipotesi alla volta</b>: si suppone che il colpevole sia un certo personaggio e si controlla, frase per frase, se ognuna sarebbe <b>vera (V)</b> o <b>falsa (F)</b>.</p>
+ <p>L'ipotesi giusta è l'<b>unica</b> che rispetta il dato del problema. Le altre si scartano.</p>
+ <div class="ex"><b>Esempio.</b> Qualcuno ha rotto una pallina dell'albero. Tre elfi parlano e si sa che <b>uno solo mente</b>.<br>Pino: «È stato Teo.» · Lia: «È stato Pino.» · Teo: «Non sono stato io.»</div>
+ <table class="tt"><thead><tr><th style="text-align:left">Se fosse…</th><th>Pino</th><th>Lia</th><th>Teo</th><th>False</th></tr></thead><tbody>
+ <tr><td class="h">Pino</td><td><button type="button" class="f" disabled>F</button></td><td><button type="button" class="v" disabled>V</button></td><td><button type="button" class="v" disabled>V</button></td><td class="n">1 ✓</td></tr>
+ <tr><td class="h">Lia</td><td><button type="button" class="f" disabled>F</button></td><td><button type="button" class="f" disabled>F</button></td><td><button type="button" class="v" disabled>V</button></td><td class="n">2</td></tr>
+ <tr><td class="h">Teo</td><td><button type="button" class="v" disabled>V</button></td><td><button type="button" class="f" disabled>F</button></td><td><button type="button" class="f" disabled>F</button></td><td class="n">2</td></tr></tbody></table>
+ <p class="legend" style="margin:6px 0 0">Solo l'ipotesi «Pino» ha una sola frase falsa: il colpevole è Pino.</p>`,
+ mission:`<p>Le sospettate sono tre renne e si sa che <b>solo una di loro dice la verità</b> (attenzione: nell'esempio era il contrario).</p>
  <div class="quote"><span class="who">Cometa <span class="tag">n. 4</span></span><span>«Sono stata io.»</span></div>
  <div class="quote"><span class="who">Ballerina <span class="tag">n. 9</span></span><span>«Non sono stata io.»</span></div>
  <div class="quote"><span class="who">Fulmine <span class="tag">n. 2</span></span><span>«È stata Cometa.»</span></div>
- <p class="legend">Il numero verde è quello scritto sul collare di ogni renna.</p>`,
- tool:`<h3>🧠 Lo strumento: il ragionamento per ipotesi</h3>
- <p>Con frasi vere e false conviene <b>fare un'ipotesi alla volta</b>: si suppone che la colpevole sia una certa renna e si controlla, frase per frase, se ognuna sarebbe <b>vera (V)</b> o <b>falsa (F)</b>.</p>
- <p>L'ipotesi giusta è l'<b>unica</b> che rispetta il dato dell'enigma: <b>una sola frase vera</b>. Le altre ipotesi si scartano.</p>
- <p>Usate la tabella: toccate le caselle per segnare V o F. Il conteggio si aggiorna da solo.</p>
+ <p class="legend">Il numero verde è quello scritto sul collare di ogni renna.</p>
+ <p style="margin:0">Usate questa tabella: toccate le caselle per segnare V o F, il conteggio delle frasi vere si aggiorna da solo.</p>
  <table class="tt" id="tt"><thead><tr><th style="text-align:left">Se fosse…</th><th>Cometa</th><th>Ballerina</th><th>Fulmine</th><th>Vere</th></tr></thead><tbody></tbody></table>`,
  ask:'Scrivete il <b>nome della renna colpevole</b>. La cifra del codice è il numero sul suo collare.',ph:'Nome della renna',
  h:['936bbfe3','e39ef603','370cabd5'],d:'2',why:'Solo con Fulmine colpevole c\'è una sola frase vera, quella di Ballerina. Sul collare di Fulmine c\'è il 2.',
  hint:'Se fosse stata Cometa, le frasi vere sarebbero 3: troppe. Se fosse stata Ballerina, nessuna. Resta una sola possibilità.',
  setup(){const tb=document.querySelector('#tt tbody'),names=['Cometa','Ballerina','Fulmine'];tb.innerHTML=names.map((n,r)=>`<tr><td class="h">${n}</td>${[0,1,2].map(c=>`<td><button type="button" data-r="${r}" aria-label="Frase di ${names[c]} se fosse ${n}">?</button></td>`).join('')}<td class="n" id="cnt${r}">0</td></tr>`).join('');
   tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const st=b.textContent==='?'?'V':b.textContent==='V'?'F':'?';b.textContent=st;b.className=st==='V'?'v':st==='F'?'f':'';const r=b.dataset.r;document.getElementById('cnt'+r).textContent=[...tb.querySelectorAll(`button[data-r="${r}"]`)].filter(x=>x.textContent==='V').length})}},
-{lab:'Enigma 4 di 5 · Fisica',t:'Il decollo della slitta',
- mission:`<p>Prova di decollo: la slitta parte <b>da ferma</b> e accelera con accelerazione costante <b>a = 2 m/s²</b> per <b>6 secondi</b>.</p>
- <div class="track" aria-hidden="true"><span class="sled">🛷</span><div class="marks"><span>0 s</span><span>2 s</span><span>4 s</span><span>6 s</span></div></div>`,
+{chap:'Capitolo 4 · La prova di decollo',sc:'slitta',story:'La renna colpevole chiede scusa e vi accompagna in pista: la slitta deve fare la prova di decollo prima della grande notte. Bit ha nascosto la quarta cifra nei dati del volo.',
+ lab:'Enigma 4 di 5 · Fisica',t:'Il decollo della slitta',
  tool:`<h3>🚀 Lo strumento: il moto uniformemente accelerato</h3>
- <p>Nel <b>moto rettilineo uniformemente accelerato</b> (MRUA) la velocità aumenta della <b>stessa quantità ogni secondo</b>: con a = 2 m/s² la slitta guadagna 2 m/s a ogni secondo. Per questo nello stesso tempo percorre sempre più strada.</p>
+ <p>Nel <b>moto rettilineo uniformemente accelerato</b> la velocità aumenta della <b>stessa quantità ogni secondo</b>: con a = 2 m/s² la slitta guadagna 2 m/s a ogni secondo. Per questo, nello stesso intervallo di tempo, percorre sempre più strada.</p>
  <p>Partendo <b>da fermi</b> (velocità iniziale v₀ = 0) valgono due leggi:</p>
  <div class="formula">v = a · t &nbsp;&nbsp; s = ½ · a · t²</div>
- <p>Attenzione alle unità di misura: <b>a</b> in m/s², <b>t</b> in secondi, <b>s</b> in metri. Nella formula dello spazio il tempo è <b>al quadrato</b>: va calcolato prima delle moltiplicazioni.</p>
+ <p>Unità di misura: <b>a</b> in m/s², <b>t</b> in secondi, <b>s</b> in metri. Nella formula dello spazio il tempo è <b>al quadrato</b>: va calcolato prima delle moltiplicazioni.</p>
  <div class="ex">Esempio: con a = 4 m/s² per 3 s → s = ½ · 4 · 3² = ½ · 4 · 9 = <code>18 m</code></div>`,
+ mission:`<p>La slitta parte <b>da ferma</b> e accelera con accelerazione costante <b>a = 2 m/s²</b> per <b>6 secondi</b>.</p>`,
  ask:'<b>Quanti metri percorre la slitta nei primi 6 secondi?</b> La cifra del codice sarà l\'ultima cifra del risultato.',ph:'Metri percorsi',
  h:['89f0549c','f6558503','93d0272b','3c7b33c2'],d:'6',why:'s = ½ · 2 · 6² = ½ · 2 · 36 = 36 m: la cifra è 6.',
  hint:'Sostituite i valori: s = ½ · 2 · 6². Prima calcolate 6², poi le moltiplicazioni.'},
-{lab:'Enigma 5 di 5 · Python',t:'Il programma dell\'elfo',
- mission:`<p>L'ultimo indizio è un programma Python lasciato dall'elfo. <b>Che cosa stampa?</b></p>
-<pre><span class="n">regali</span> = [<span class="s">"libro"</span>, <span class="s">"sciarpa"</span>,
-          <span class="s">"drone"</span>, <span class="s">"puzzle"</span>]
-<span class="n">totale</span> = 0
-<span class="k">for</span> r <span class="k">in</span> regali:
-    <span class="k">if</span> <span class="f">len</span>(r) &gt; 5:
-        totale = totale + <span class="f">len</span>(r)
-<span class="f">print</span>(totale)</pre>`,
- tool:`<h3>🐍 Lo strumento: leggere il codice riga per riga</h3>
- <p><code>regali</code> è una <b>lista</b> di quattro stringhe. <code>totale = 0</code> prepara un <b>accumulatore</b>, una variabile a cui si aggiungono valori man mano.</p>
- <p><code>for r in regali:</code> ripete il blocco <b>una volta per ogni elemento</b>: al primo giro r vale "libro", al secondo "sciarpa" e così via.</p>
- <p><code>len(r)</code> restituisce il <b>numero di caratteri</b> della stringa: len("ciao") vale 4. La condizione <code>len(r) &gt; 5</code> è vera solo se la parola ha <b>più di 5</b> caratteri: con 5 esatti è falsa.</p>
- <p><code>print(totale)</code> si trova fuori dal ciclo, quindi stampa <b>una sola volta</b>, alla fine.</p>
- <div class="ex">Consiglio: fate una <b>tabella di traccia</b> con le colonne <code>r</code>, <code>len(r)</code>, <code>condizione</code> e <code>totale</code>, una riga per ogni giro del ciclo.</div>`,
+{chap:'Capitolo 5 · Lo studio di Bit',sc:'ricorsione',story:'Manca l\'ultima cifra. Nello studio di Bit il monitor è ancora acceso: c\'è una funzione Python che richiama sé stessa, proprio come gli scaffali del magazzino, impilati uno sopra l\'altro.',
+ lab:'Enigma 5 di 5 · Python',t:'La funzione ricorsiva',
+ tool:`<h3>🐍 Lo strumento: la ricorsione</h3>
+ <p>Una funzione <b>ricorsiva</b> risolve un problema <b>richiamando sé stessa</b> su un problema più piccolo. È sempre formata da due parti:</p>
+ <p>• il <b>caso base</b> (<code>if</code>): restituisce subito un valore e <b>ferma</b> le chiamate;<br>• il <b>caso ricorsivo</b> (<code>else</code>): richiama la funzione con un valore <b>più piccolo</b>, avvicinandosi al caso base.</p>
+ <p>Le chiamate si <b>impilano</b> (stack) fino al caso base; poi i risultati <b>tornano indietro</b>, dall'ultima chiamata alla prima.</p>
+<pre><span class="k">def</span> <span class="f">somma</span>(n):
+    <span class="k">if</span> n == 1:
+        <span class="k">return</span> 1
+    <span class="k">else</span>:
+        <span class="k">return</span> n + <span class="f">somma</span>(n - 1)</pre>
+ <div class="stack"><div>somma(3) → 3 + somma(2)</div><div style="margin-left:5%">somma(2) → 2 + somma(1)</div><div class="base" style="margin-left:10%">somma(1) → 1 &nbsp;(caso base)</div><div class="up" style="margin-left:5%">somma(2) = 2 + 1 = 3</div><div class="up">somma(3) = 3 + 3 = 6</div></div>`,
+ mission:`<p>Sullo scaffale 0 del magazzino ci sono 3 regali; ogni scaffale ne ha <b>2 in più</b> di quello sotto. <b>Che cosa stampa</b> il programma di Bit?</p>
+<pre><span class="k">def</span> <span class="f">regali</span>(n):
+    <span class="k">if</span> n == 0:
+        <span class="k">return</span> 3
+    <span class="k">else</span>:
+        <span class="k">return</span> <span class="f">regali</span>(n - 1) + 2
+
+<span class="f">print</span>(<span class="f">regali</span>(5))</pre>`,
  ask:'Scrivete il <b>valore stampato</b>. La cifra del codice sarà l\'ultima cifra del risultato.',ph:'Valore stampato',
- h:['1eeb2efd','9b38f10d'],d:'3',why:'Entrano solo «sciarpa» (7) e «puzzle» (6): 7 + 6 = 13, quindi la cifra è 3.',
- hint:'len("libro") e len("drone") valgono 5, e 5 &gt; 5 è falso. Contate solo le altre due parole.'}
+ h:['1eeb2efd','9b38f10d'],d:'3',why:'regali(0) = 3, poi ogni chiamata aggiunge 2: 5, 7, 9, 11, 13. Il programma stampa 13, quindi la cifra è 3.',
+ hint:'Il caso base è <b>regali(0) = 3</b>. Risalendo, ogni chiamata aggiunge 2: regali(1) = 5, regali(2) = 7…'}
 ];
-const FIN='6c6a12e2',PEN=120000,KEY='escape-natale-4t-v2';
-let S;const fresh=()=>({team:'',start:0,step:-1,hints:[],done:false,end:0,flash:false});
+const FIN='6c6a12e2',PEN=120000,ERR=30000,KEY='escape-natale-4t-v3';
+const fresh=()=>({team:'',start:0,step:-1,hints:[],errs:0,done:false,end:0,flash:false});
+let S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(!S||typeof S.step!=='number')S=fresh();S.errs=S.errs||0;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-if(!S||typeof S.step!=='number')S=fresh();
 const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-const total=()=>((S.done?S.end:Date.now())-S.start)+S.hints.length*PEN;
-const pop=(sel)=>{if(window.gsap&&!reduce)gsap.from(sel,{y:24,opacity:0,duration:.55,stagger:.08,ease:'power3.out'})};
-const boom=(big)=>{if(window.confetti&&!reduce)confetti({particleCount:big?220:70,spread:big?120:70,origin:{y:big?.5:.3},colors:COLORS.concat('#ffffff')})};
+const play=()=>(S.done?S.end:Date.now())-S.start;
+const pens=()=>S.hints.length*PEN+S.errs*ERR;
+const total=()=>play()+pens();
+const pop=sel=>{if(window.gsap&&!reduce)gsap.from(sel,{y:24,opacity:0,duration:.55,stagger:.08,ease:'power3.out'})};
+const boom=big=>{if(window.confetti&&!reduce)confetti({particleCount:big?220:70,spread:big?120:70,origin:{y:big?.5:.3},colors:COLORS.concat('#ffffff')})};
+const storyCard=(o,extra='')=>`<aside class="card story">${scene(o.sc)}<div class="txt"><div class="chap">${o.chap}</div><p>${o.txt||o.story}</p>${extra}</div></aside>`;
 
-function lights(){
-  const n=S.done?5:Math.max(0,Math.min(S.step,5));
-  $('bulbs').innerHTML=E.map((e,i)=>`<div class="bulb ${i<n?'on':''}" style="--c:${COLORS[i]};--y:${[10,22,14,22,10][i]}px"><span class="cap"></span><span class="glass"></span><span class="dig">${i<n?e.d:''}</span></div>`).join('');
-}
-function hud(){const on=S.step>=0;$('hud').hidden=!on;if(on){$('teamname').textContent='🎅 '+S.team;tick()}}
-function tick(){if(S.step<0)return;$('clock').innerHTML=fmt(total())+(S.hints.length?`<small>+${S.hints.length*2} min aiuti</small>`:'')}
+function lights(){const n=S.done?5:Math.max(0,Math.min(S.step,5));$('bulbs').innerHTML=E.map((e,i)=>`<div class="bulb ${i<n?'on':''}" style="--c:${COLORS[i]};--y:${[10,22,14,22,10][i]}px"><span class="cap"></span><span class="glass"></span><span class="dig">${i<n?e.d:''}</span></div>`).join('')}
+function tick(){if(S.step<0)return;$('clock').textContent=fmt(play());const p=pens();$('pen').hidden=!p;$('pen').textContent=`+${fmt(p)} penalità`}
+function hud(){const on=S.step>=0;$('hud').hidden=!on;$('warn').hidden=S.done;if(on){$('teamname').textContent='🎅 '+S.team;tick()}}
 setInterval(tick,1000);
+addEventListener('beforeunload',e=>{if(S.step>=0&&!S.done){e.preventDefault();e.returnValue=''}});
+
+function animWin(root){if(!window.gsap||reduce)return;const q=s=>root.querySelectorAll(s);const tl=gsap.timeline();
+ tl.from(q('.doorL'),{scaleX:0,transformOrigin:'0% 50%',duration:.01}).to(q('.doorL'),{scaleX:.15,transformOrigin:'0% 50%',duration:1.1,ease:'power2.inOut'},0.3).to(q('.doorR'),{scaleX:.15,transformOrigin:'100% 50%',duration:1.1,ease:'power2.inOut'},0.3)
+ .from(q('.g'),{y:30,opacity:0,stagger:.12,duration:.5,ease:'back.out(2)'},1.1).from(q('.santa'),{x:-120,duration:.9,ease:'power3.out'},.6)
+ .to(q('.elfA'),{y:-14,yoyo:true,repeat:-1,duration:.35,ease:'power1.out'},1.2).to(q('.elfB'),{y:-12,yoyo:true,repeat:-1,duration:.4,ease:'power1.out'},1.35)
+ .to(q('.spark'),{scale:1.6,opacity:.3,transformOrigin:'50% 50%',yoyo:true,repeat:-1,duration:.6,stagger:.15},1.2);}
 
 function render(){
   const sc=$('screen');lights();hud();window.scrollTo({top:0});
   if(S.step<0){
-    sc.innerHTML=`<span class="chip">🎄 Escape room di Natale · 4T</span>
-    <h2 class="xmas">Il server del Polo Nord è bloccato!</h2>
-    <p>Stanotte <b>NORD-1</b>, il server che gestisce le consegne di Babbo Natale, si è bloccato. Per riavviarlo serve una password di <b>5 cifre</b>. L'elfo informatico, prima di partire per le ferie, ha nascosto ogni cifra in un enigma.</p>
-    <div class="topics"><span>Cifrario di Cesare</span><span>Binario</span><span>Logica</span><span>Moto accelerato</span><span>Python</span></div>
-    <div class="rules">
-      <div><span>📖</span><p style="margin:0">Ogni enigma ha una <b>missione</b> e un riquadro <b>Lo strumento</b> che spiega il metodo da usare, con un esempio.</p></div>
-      <div><span>💡</span><p style="margin:0">Se siete bloccati potete chiedere un <b>aiuto</b>, ma ogni aiuto aggiunge <b>2 minuti</b> al vostro tempo.</p></div>
-      <div><span>🔓</span><p style="margin:0">Ogni risposta giusta <b>accende una lucina</b> e svela una cifra. Alla fine inserite il codice e riavviate il server.</p></div>
-      <div><span>📝</span><p style="margin:0">Tenete a portata di mano <b>carta e penna</b>: servono per i calcoli e per decifrare.</p></div>
-    </div>
-    <form id="f" class="sec ask"><h3>👥 Registrate la squadra</h3><div class="answer"><input id="team" maxlength="30" placeholder="Nome della squadra" autocomplete="off" required style="text-transform:none;font-family:Nunito,sans-serif"><button class="btn">Inizia</button></div></form>`;
+    sc.innerHTML=`<div class="page">${storyCard(INTRO)}
+    <section class="card"><span class="chip">🎄 Escape room di Natale · 4T</span><h2 class="xmas">Aiutiamo Babbo Natale!</h2>
+    <div class="sec info"><h3>🗝️ Che cos'è un'escape room</h3><p>È un gioco di squadra in cui bisogna <b>uscire da una situazione bloccata</b>, di solito aprire una porta chiusa, risolvendo una serie di enigmi. Ogni enigma risolto dà un pezzo della soluzione; solo mettendo insieme tutti i pezzi si arriva alla fine.</p><p>Qui la porta è quella del magazzino di Babbo Natale: servono <b>5 cifre</b>, nascoste in cinque enigmi di informatica, matematica, logica e fisica.</p><div class="topics"><span>Cifrario di Cesare</span><span>Binario</span><span>Logica</span><span>Moto accelerato</span><span>Ricorsione in Python</span></div></div>
+    <div class="sec info"><h3>📋 Come si gioca</h3><div class="rules">
+      <div><span>📖</span><p>Ogni enigma si apre con un pezzo della storia. Poi il riquadro <b>Lo strumento</b> spiega il metodo da usare, con un esempio, e sotto c'è <b>la missione</b>.</p></div>
+      <div><span>🔓</span><p>Ogni risposta giusta <b>accende una lucina</b> e svela una cifra. Alla fine si inserisce la combinazione e si apre il magazzino.</p></div>
+      <div><span>❌</span><p>Ogni <b>risposta sbagliata</b> aggiunge <b>30 secondi</b> al tempo della squadra.</p></div>
+      <div><span>💡</span><p>Ogni <b>aiuto</b> richiesto aggiunge <b>2 minuti</b>.</p></div>
+      <div><span>🏆</span><p>Vince la squadra con il <b>tempo finale più basso</b>. Tenete a portata di mano carta e penna.</p></div></div></div>
+    <div class="sec alert"><h3>⚠️ Attenzione</h3><p><b>Non aggiornate, non chiudete e non cambiate pagina</b> durante il gioco: potreste perdere tutti i progressi. Usate un solo telefono per squadra.</p></div>
+    <form id="f" class="sec ask"><h3>👥 Registrate la squadra</h3><div class="answer"><input id="team" maxlength="30" placeholder="Nome della squadra di elfi" autocomplete="off" required style="text-transform:none;font-family:Nunito,sans-serif"><button class="btn">Inizia</button></div></form></section></div>`;
     $('f').addEventListener('submit',e=>{e.preventDefault();const t=$('team').value.trim();if(!t)return;S=fresh();S.team=t;S.start=Date.now();S.step=0;save();render()});
-    pop('#screen > *');return;
+    pop('#screen .page > *');return;
   }
   if(S.done){
-    sc.innerHTML=`<div class="center"><div class="tree">🎄</div><span class="chip">Squadra ${esc(S.team)}</span>
-    <h2 class="xmas">Server sbloccato!</h2>
-    <div class="bigdig">${fmt(total())}</div>
-    <p>Tempo finale${S.hints.length?`, con ${S.hints.length} aiut${S.hints.length>1?'i':'o'} (+${S.hints.length*2} min)`:', senza aiuti'}.</p>
-    <p>Le slitte sono partite e i regali arriveranno in tempo. <b>Alzate la mano e mostrate questa schermata al prof.</b></p>
-    <p class="xmas" style="font-size:34px;color:var(--gold);margin-top:16px">Buon Natale e buone vacanze, 4T!</p></div>`;
-    pop('#screen .center > *');boom(true);setTimeout(()=>boom(true),900);return;
+    sc.innerHTML=`<div class="page">${storyCard(WIN)}
+    <section class="diploma"><div class="lab">ATTESTATO UFFICIALE DEL POLO NORD</div><h2 class="xmas">Elfi informatici ad honorem</h2>
+    <p style="margin:0">Si certifica che la squadra</p><div class="team">${esc(S.team)}</div>
+    <p style="margin:0">ha aperto il Grande Magazzino dei Regali e salvato il Natale con il tempo finale di</p>
+    <div class="time">${fmt(total())}</div>
+    <div class="breakdown"><div>Tempo di gioco<b>${fmt(play())}</b></div><div>Errori (${S.errs} × 30 s)<b>+${fmt(S.errs*ERR)}</b></div><div>Aiuti (${S.hints.length} × 2 min)<b>+${fmt(S.hints.length*PEN)}</b></div></div>
+    <p style="margin:0"><b>Alzate la mano e mostrate questo attestato al prof!</b></p>
+    <div class="sign">Babbo Natale</div></section></div>`;
+    const st=sc.querySelector('.story');pop('#screen .page > *');animWin(st);boom(true);setTimeout(()=>boom(true),900);setTimeout(()=>boom(true),1900);return;
   }
   if(S.flash){
     const e=E[S.step-1];
-    sc.innerHTML=`<div class="center"><span class="chip">✅ Accesso consentito</span><h2 class="xmas">Cifra n. ${S.step} sbloccata</h2>
+    sc.innerHTML=`<div class="page">${storyCard({chap:e.chap,sc:e.sc,txt:'Babbo Natale annota la cifra sul suo taccuino e accende una lucina sul filo. Avanti, elfi!'})}
+    <section class="card center"><span class="chip">✅ Accesso consentito</span><h2 class="xmas">Cifra n. ${S.step} trovata!</h2>
     <div class="bigdig">${e.d}</div><p>${e.why}</p>
-    <div class="answer" style="justify-content:center"><button class="btn gold" id="next" type="button">${S.step<5?'Prossimo enigma →':'Inserisci il codice finale →'}</button></div></div>`;
+    <div class="answer" style="justify-content:center"><button class="btn gold" id="next" type="button">${S.step<5?'Prossimo capitolo →':'Vai al portone →'}</button></div></section></div>`;
     $('next').addEventListener('click',()=>{S.flash=false;save();render()});
-    pop('#screen .center > *');boom(false);return;
+    pop('#screen .page > *');boom(false);return;
   }
   if(S.step>=5){
-    sc.innerHTML=`<span class="chip">🔑 Ultimo passaggio</span><h2 class="xmas">Riavviate il server</h2>
-    <p>Le cinque lucine sono accese. Scrivete le <b>5 cifre</b> nell'ordine degli enigmi, da sinistra a destra, e premete Sblocca.</p>
-    <form id="f" class="sec ask"><h3>🖥️ Terminale NORD-1</h3><div class="answer"><input id="ans" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="Codice a 5 cifre"><button class="btn">Sblocca</button></div><div class="msg" id="msg"></div></form>`;
+    sc.innerHTML=`<div class="page">${storyCard(CODE)}
+    <section class="card"><span class="chip">🔑 Ultimo passaggio</span><h2 class="xmas">Aprite il magazzino</h2>
+    <p>Scrivete le <b>5 cifre</b> nell'ordine dei capitoli, cioè come appaiono sotto le lucine, da sinistra a destra.</p>
+    <form id="f" class="sec ask"><h3>🔢 Tastiera del portone</h3><div class="answer"><input id="ans" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="Combinazione a 5 cifre"><button class="btn">Apri</button></div><div class="msg" id="msg"></div><p class="legend" style="margin:6px 0 0">Attenzione: anche qui ogni tentativo sbagliato vale 30 secondi.</p></form></section></div>`;
     $('f').addEventListener('submit',ev=>{ev.preventDefault();if(fnv(norm($('ans').value))===FIN){S.done=true;S.end=Date.now();save();render()}else no()});
-    pop('#screen > *');return;
+    pop('#screen .page > *');return;
   }
   const e=E[S.step],used=S.hints.includes(S.step);
-  sc.innerHTML=`<span class="chip">${e.lab}</span><h2 class="xmas">${e.t}</h2>
-  <div class="sec mission"><h3>🎯 La missione</h3>${e.mission}</div>
+  sc.innerHTML=`<div class="page">${storyCard(e)}
+  <section class="card"><span class="chip">${e.lab}</span><h2 class="xmas">${e.t}</h2>
   <div class="sec tool">${e.tool}</div>
+  <div class="sec mission"><h3>🎯 La missione</h3>${e.mission}</div>
   <form id="f" class="sec ask"><h3>✍️ La risposta</h3><p style="margin:0">${e.ask}</p>
    <div class="answer"><input id="ans" autocomplete="off" placeholder="${e.ph}"><button class="btn">Verifica</button></div>
    <div class="msg" id="msg"></div>
    ${used?`<div class="hint"><b>💡 Aiuto:</b> ${e.hint}</div>`:`<button class="btn ghost" id="hb" type="button">💡 Chiedi un aiuto (+2 min)</button>`}
-  </form>`;
+  </form></section></div>`;
   e.setup&&e.setup();
-  $('f').addEventListener('submit',ev=>{ev.preventDefault();if(e.h.includes(fnv(norm($('ans').value)))){S.step++;S.flash=true;save();render()}else no()});
+  $('f').addEventListener('submit',ev=>{ev.preventDefault();const v=$('ans').value;if(!norm(v))return;if(e.h.includes(fnv(norm(v)))){S.step++;S.flash=true;save();render()}else no()});
   $('hb')&&$('hb').addEventListener('click',()=>{if(!S.hints.includes(S.step))S.hints.push(S.step);save();render();const a=$('ans');a&&a.scrollIntoView({block:'center'})});
-  pop('#screen > *');
+  pop('#screen .page > *');
 }
-function no(){const m=$('msg'),c=$('screen');m.className='msg no';m.textContent='⛔ Accesso negato. Ricontrollate e riprovate.';c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}
+function no(){S.errs++;save();tick();const m=$('msg'),c=$('screen');m.className='msg no';m.textContent=`⛔ Risposta sbagliata: +30 secondi. Ricontrollate e riprovate.`;c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}
 
 $('reset').addEventListener('click',()=>$('dlg').classList.add('show'));
 $('no').addEventListener('click',()=>$('dlg').classList.remove('show'));
 $('yes').addEventListener('click',()=>{S=fresh();save();$('dlg').classList.remove('show');render()});
 
-/* ---------- proiezione ---------- */
+/* ---------- proiezione: timer, QR, tastiera, vittoria ---------- */
 const TOT=35*60000;let pEnd=0,pLeft=TOT,pRun=false;
 const pShow=()=>{const l=pRun?pEnd-Date.now():pLeft;$('ptime').textContent=l<=0?'TEMPO!':fmt(l);$('arc').style.strokeDashoffset=(339.3*(1-Math.max(0,l)/TOT)).toFixed(1);if(l<=0&&pRun){pRun=false;pLeft=0;$('pgo').textContent='Avvia'}};
 $('pgo').addEventListener('click',()=>{if(pRun){pLeft=Math.max(0,pEnd-Date.now());pRun=false;$('pgo').textContent='Riprendi'}else{if(pLeft<=0)pLeft=TOT;pEnd=Date.now()+pLeft;pRun=true;$('pgo').textContent='Pausa'}pShow()});
@@ -3576,7 +3686,18 @@ setInterval(()=>{if(pRun)pShow()},250);
 const u=location.href.split('#')[0];
 try{const q=qrcode(0,'M');q.addData(u);q.make();$('qrbox').innerHTML=q.createSvgTag({cellSize:8,margin:1,scalable:true})}catch(e){}
 $('qrurl').textContent=u.replace(/^https?:\/\//,'');
-const route=()=>{document.body.classList.toggle('p',location.hash==='#proiezione');if(location.hash==='#proiezione')pop('.proj > div > *, .side > *')};
+let entry='';
+$('keys').innerHTML=['1','2','3','4','5','6','7','8','9','⌫','0','✓'].map(k=>`<button type="button" class="${k==='✓'?'ok':k==='⌫'?'del':''}" data-k="${k}" aria-label="${k==='✓'?'Conferma':k==='⌫'?'Cancella':k}">${k}</button>`).join('');
+const slots=()=>[...$('slots').children].forEach((s,i)=>s.textContent=entry[i]||'');
+function press(k){$('lmsg').textContent='';if(k==='⌫')entry=entry.slice(0,-1);else if(k==='✓')tryOpen();else if(entry.length<5)entry+=k;slots()}
+function tryOpen(){if(entry.length<5){$('lmsg').textContent='Servono 5 cifre.';return}
+ if(fnv(entry)===FIN){openWin()}else{$('lmsg').textContent='⛔ Combinazione errata: il portone resta chiuso.';const l=$('lock');l.classList.remove('bad');void l.offsetWidth;l.classList.add('bad');entry='';setTimeout(slots,450)}}
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');b&&press(b.dataset.k)});
+addEventListener('keydown',e=>{if(!document.body.classList.contains('p')||$('win').classList.contains('show'))return;if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('⌫');else if(e.key==='Enter')press('✓')});
+let fw;
+function openWin(){$('winscene').innerHTML=scene('win');$('win').classList.add('show');animWin($('winscene'));boom(true);let n=0;clearInterval(fw);fw=setInterval(()=>{if(window.confetti&&!reduce){confetti({particleCount:90,angle:60,spread:70,origin:{x:0,y:.7},colors:COLORS});confetti({particleCount:90,angle:120,spread:70,origin:{x:1,y:.7},colors:COLORS})}if(++n>8)clearInterval(fw)},700)}
+$('wclose').addEventListener('click',()=>{$('win').classList.remove('show');clearInterval(fw);entry='';slots()});
+const route=()=>{document.body.classList.toggle('p',location.hash==='#proiezione');if(location.hash==='#proiezione')pop('.proj > * > *')};
 addEventListener('hashchange',route);route();
 render();
 });
