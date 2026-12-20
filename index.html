@@ -3425,8 +3425,8 @@ const E=[
  <div class="ex">Esempio: <code>CIAO</code> cifrato con chiave 3 diventa <code>FLDR</code>.</div>
  <p><b>Per decifrare</b> si fa il percorso inverso: ogni lettera torna <b>indietro</b> di 3 posizioni. Questa tabella vi aiuta: in alto la lettera cifrata, in basso la lettera in chiaro.</p>
  <div class="pairs">${PAIRS}</div><div class="legend">In alto la lettera cifrata, in basso la lettera originale.</div>`,
- ask:'Decifrate il messaggio e scrivete <b>la cifra</b> che contiene.',ph:'La cifra (es. 4)',
- h:['320ca3f6','14582ff0'],d:'7',why:'Il messaggio decifrato è «LA PRIMA CIFRA E SETTE».',
+ ask:'Decifrate il messaggio e scrivete <b>la cifra</b> che contiene (va bene anche il messaggio intero).',ph:'La cifra o il messaggio',
+ h:['320ca3f6','14582ff0','36f2ea4a','f3c97610'],d:'7',why:'Il messaggio decifrato è «LA PRIMA CIFRA E SETTE».',
  hint:'La prima parola, <b>OD</b>, diventa <b>LA</b>. Continuate così: S→P, U→R, L→I, P→M, D→A… La cifra è scritta in lettere nell\'ultima parola.'},
 {lab:'Enigma 2 di 5 · Sistemi di numerazione',t:'Il sacco dei regali',
  mission:`<p>Sul sacco dei regali per la 4T c'è un'etichetta. L'elfo informatico conta solo in <b>base 2</b>:</p><div class="cipher">11001</div>`,
@@ -3451,7 +3451,7 @@ const E=[
  <p>Usate la tabella: toccate le caselle per segnare V o F. Il conteggio si aggiorna da solo.</p>
  <table class="tt" id="tt"><thead><tr><th style="text-align:left">Se fosse…</th><th>Cometa</th><th>Ballerina</th><th>Fulmine</th><th>Vere</th></tr></thead><tbody></tbody></table>`,
  ask:'Scrivete il <b>nome della renna colpevole</b>. La cifra del codice è il numero sul suo collare.',ph:'Nome della renna',
- h:['936bbfe3'],d:'2',why:'Solo con Fulmine colpevole c\'è una sola frase vera, quella di Ballerina. Sul collare di Fulmine c\'è il 2.',
+ h:['936bbfe3','e39ef603','370cabd5'],d:'2',why:'Solo con Fulmine colpevole c\'è una sola frase vera, quella di Ballerina. Sul collare di Fulmine c\'è il 2.',
  hint:'Se fosse stata Cometa, le frasi vere sarebbero 3: troppe. Se fosse stata Ballerina, nessuna. Resta una sola possibilità.',
  setup(){const tb=document.querySelector('#tt tbody'),names=['Cometa','Ballerina','Fulmine'];tb.innerHTML=names.map((n,r)=>`<tr><td class="h">${n}</td>${[0,1,2].map(c=>`<td><button type="button" data-r="${r}" aria-label="Frase di ${names[c]} se fosse ${n}">?</button></td>`).join('')}<td class="n" id="cnt${r}">0</td></tr>`).join('');
   tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const st=b.textContent==='?'?'V':b.textContent==='V'?'F':'?';b.textContent=st;b.className=st==='V'?'v':st==='F'?'f':'';const r=b.dataset.r;document.getElementById('cnt'+r).textContent=[...tb.querySelectorAll(`button[data-r="${r}"]`)].filter(x=>x.textContent==='V').length})}},
