@@ -3564,7 +3564,11 @@ const E=[
     <span class="k">else</span>:
         <span class="k">return</span> <span class="f">regali</span>(n - 1) + 2
 
-<span class="f">print</span>(<span class="f">regali</span>(5))</pre>`,
+<span class="k">def</span> <span class="f">main</span>():
+    <span class="f">print</span>(<span class="f">regali</span>(5))
+
+<span class="k">if</span> __name__ == <span class="d">"__main__"</span>:
+    <span class="f">main</span>()</pre>`,
  ask:'Scrivete il <b>valore stampato</b>. La cifra del codice sarà l\'ultima cifra del risultato.',ph:'Valore stampato',
  h:['1eeb2efd','9b38f10d'],d:'3',why:'regali(0) = 3, poi ogni chiamata aggiunge 2: 5, 7, 9, 11, 13. Il programma stampa 13, quindi la cifra è 3.',
  hint:'Il caso base è <b>regali(0) = 3</b>. Risalendo, ogni chiamata aggiunge 2: regali(1) = 5, regali(2) = 7…'}
