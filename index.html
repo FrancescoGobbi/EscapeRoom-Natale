@@ -215,7 +215,7 @@ body.p #game{display:none}body.p .proj{display:grid}
     <div class="prules">
       <div><span>👥</span>Squadre da 4-5 elfi, un telefono per squadra</div>
       <div><span>📱</span>Inquadrate il QR e registrate la squadra</div>
-      <div><span>📖</span>Ogni enigma spiega prima lo strumento da usare</div>
+      <div><span>📖</span>Dove serve, lo strumento è spiegato prima dell'enigma</div>
       <div><span>❌</span>Ogni risposta sbagliata: +30 secondi</div>
       <div><span>💡</span>Ogni aiuto richiesto: +2 minuti</div>
       <div><span>⚠️</span>Non aggiornate la pagina sul telefono!</div>
@@ -3515,12 +3515,7 @@ const E=[
  hint:'La prima parola, <b>OD</b>, diventa <b>LA</b>. Continuate così: S→P, U→R, L→I, P→M, D→A… La cifra è scritta in lettere nell\'ultima parola.'},
 {chap:'Capitolo 2 · La stanza dei sacchi',sc:'binario',story:'La prima cifra c\'è! Babbo Natale vi accompagna nella stanza dei sacchi. Su uno c\'è un\'etichetta strana, fatta solo di 0 e di 1: Bit conta come i computer.',
  lab:'Enigma 2 di 5 · Sistemi di numerazione',t:'Il sacco dei regali',
- tool:`<h3>💻 Lo strumento: il sistema binario</h3>
- <p>Il sistema <b>binario</b> (base 2) usa solo due cifre, <b>0 e 1</b>: è la lingua dei computer, dove ogni bit è un interruttore spento o acceso.</p>
- <p>Come nel sistema decimale conta la <b>posizione</b> della cifra, ma qui ogni posizione vale <b>il doppio</b> di quella alla sua destra:</p>
- <div class="weights"><div><b>16</b><small>2⁴</small></div><div><b>8</b><small>2³</small></div><div><b>4</b><small>2²</small></div><div><b>2</b><small>2¹</small></div><div><b>1</b><small>2⁰</small></div></div>
- <p>Per passare al decimale si <b>sommano i valori delle posizioni in cui c'è un 1</b>; le posizioni con 0 non contano.</p>
- <div class="ex">Esempio: <code>01101</code> = 8 + 4 + 1 = <code>13</code></div>`,
+ tool:'',
  mission:`<p>L'etichetta sul sacco dei regali per la 4T indica il numero dei pacchi, scritto in <b>base 2</b>:</p><div class="cipher">11001</div>`,
  ask:'<b>Quanti regali ci sono nel sacco?</b> Scrivete il numero in base 10. La cifra del codice sarà l\'ultima cifra del risultato.',ph:'Numero in base 10',
  h:['88f291a0','1e4623a2'],d:'5',why:'11001 = 16 + 8 + 1 = 25 regali: la cifra è 5.',
@@ -3530,13 +3525,12 @@ const E=[
  tool:`<h3>🧠 Lo strumento: il ragionamento per ipotesi</h3>
  <p>Quando alcune frasi sono vere e altre false conviene <b>fare un'ipotesi alla volta</b>: si suppone che il colpevole sia un certo personaggio e si controlla, frase per frase, se ognuna sarebbe <b>vera (V)</b> o <b>falsa (F)</b>.</p>
  <p>L'ipotesi giusta è l'<b>unica</b> che rispetta il dato del problema. Le altre si scartano.</p>
- <div class="ex"><b>Esempio.</b> Qualcuno ha rotto una pallina dell'albero. Tre elfi parlano e si sa che <b>uno solo mente</b>.<br>Pino: «È stato Teo.» · Lia: «È stato Pino.» · Teo: «Non sono stato io.»</div>
- <table class="tt"><thead><tr><th style="text-align:left">Se fosse…</th><th>Pino</th><th>Lia</th><th>Teo</th><th>False</th></tr></thead><tbody>
- <tr><td class="h">Pino</td><td><button type="button" class="f" disabled>F</button></td><td><button type="button" class="v" disabled>V</button></td><td><button type="button" class="v" disabled>V</button></td><td class="n">1 ✓</td></tr>
- <tr><td class="h">Lia</td><td><button type="button" class="f" disabled>F</button></td><td><button type="button" class="f" disabled>F</button></td><td><button type="button" class="v" disabled>V</button></td><td class="n">2</td></tr>
- <tr><td class="h">Teo</td><td><button type="button" class="v" disabled>V</button></td><td><button type="button" class="f" disabled>F</button></td><td><button type="button" class="f" disabled>F</button></td><td class="n">2</td></tr></tbody></table>
- <p class="legend" style="margin:6px 0 0">Solo l'ipotesi «Pino» ha una sola frase falsa: il colpevole è Pino.</p>`,
- mission:`<p>Le sospettate sono tre renne e si sa che <b>solo una di loro dice la verità</b> (attenzione: nell'esempio era il contrario).</p>
+ <div class="ex"><b>Esempio.</b> Due elfi: uno dice <b>sempre</b> la verità, l'altro mente <b>sempre</b>. Chi è il bugiardo?<br>Pino: «Lia mente.» · Lia: «Pino e io diciamo entrambi la verità.»</div>
+ <table class="tt"><thead><tr><th style="text-align:left">Ipotesi</th><th>Pino</th><th>Lia</th><th>Coerente?</th></tr></thead><tbody>
+ <tr><td class="h">Pino sincero</td><td><button type="button" class="v" disabled>V</button></td><td><button type="button" class="f" disabled>F</button></td><td class="n">sì ✓</td></tr>
+ <tr><td class="h">Lia sincera</td><td><button type="button" class="f" disabled>F</button></td><td><button type="button" class="v" disabled>V</button></td><td class="n">no</td></tr></tbody></table>
+ <p class="legend" style="margin:6px 0 0">Se Lia fosse sincera, anche Pino lo sarebbe, ma Pino dice che Lia mente: contraddizione. Il bugiardo è Lia.</p>`,
+ mission:`<p>Le sospettate sono tre renne e si sa che <b>solo una di loro dice la verità</b> (qui si cerca la colpevole, e una sola frase è vera).</p>
  <div class="quote"><span class="who">Cometa <span class="tag">n. 4</span></span><span>«Sono stata io.»</span></div>
  <div class="quote"><span class="who">Ballerina <span class="tag">n. 9</span></span><span>«Non sono stata io.»</span></div>
  <div class="quote"><span class="who">Fulmine <span class="tag">n. 2</span></span><span>«È stata Cometa.»</span></div>
@@ -3553,25 +3547,16 @@ const E=[
  tool:`<h3>🚀 Lo strumento: il moto uniformemente accelerato</h3>
  <p>Nel <b>moto rettilineo uniformemente accelerato</b> la velocità aumenta della <b>stessa quantità ogni secondo</b>: con a = 2 m/s² la slitta guadagna 2 m/s a ogni secondo. Per questo, nello stesso intervallo di tempo, percorre sempre più strada.</p>
  <p>Partendo <b>da fermi</b> (velocità iniziale v₀ = 0) valgono due leggi:</p>
- <div class="formula">v = a · t &nbsp;&nbsp; s = ½ · a · t²</div>
+ <div class="formula">v = a · t<br>s = ½ · a · t²</div>
  <p>Unità di misura: <b>a</b> in m/s², <b>t</b> in secondi, <b>s</b> in metri. Nella formula dello spazio il tempo è <b>al quadrato</b>: va calcolato prima delle moltiplicazioni.</p>
- <div class="ex">Esempio: con a = 4 m/s² per 3 s → s = ½ · 4 · 3² = ½ · 4 · 9 = <code>18 m</code></div>`,
+ <div class="ex">Esempio: un'auto parte da ferma con a = 3 m/s². Dopo 4 s la sua <b>velocità</b> è v = 3 · 4 = <code>12 m/s</code>.</div>`,
  mission:`<p>La slitta parte <b>da ferma</b> e accelera con accelerazione costante <b>a = 2 m/s²</b> per <b>6 secondi</b>.</p>`,
  ask:'<b>Quanti metri percorre la slitta nei primi 6 secondi?</b> La cifra del codice sarà l\'ultima cifra del risultato.',ph:'Metri percorsi',
  h:['89f0549c','f6558503','93d0272b','3c7b33c2'],d:'6',why:'s = ½ · 2 · 6² = ½ · 2 · 36 = 36 m: la cifra è 6.',
  hint:'Sostituite i valori: s = ½ · 2 · 6². Prima calcolate 6², poi le moltiplicazioni.'},
 {chap:'Capitolo 5 · Lo studio di Bit',sc:'ricorsione',story:'Manca l\'ultima cifra. Nello studio di Bit il monitor è ancora acceso: c\'è una funzione Python che richiama sé stessa, proprio come gli scaffali del magazzino, impilati uno sopra l\'altro.',
  lab:'Enigma 5 di 5 · Python',t:'La funzione ricorsiva',
- tool:`<h3>🐍 Lo strumento: la ricorsione</h3>
- <p>Una funzione <b>ricorsiva</b> risolve un problema <b>richiamando sé stessa</b> su un problema più piccolo. È sempre formata da due parti:</p>
- <p>• il <b>caso base</b> (<code>if</code>): restituisce subito un valore e <b>ferma</b> le chiamate;<br>• il <b>caso ricorsivo</b> (<code>else</code>): richiama la funzione con un valore <b>più piccolo</b>, avvicinandosi al caso base.</p>
- <p>Le chiamate si <b>impilano</b> (stack) fino al caso base; poi i risultati <b>tornano indietro</b>, dall'ultima chiamata alla prima.</p>
-<pre><span class="k">def</span> <span class="f">somma</span>(n):
-    <span class="k">if</span> n == 1:
-        <span class="k">return</span> 1
-    <span class="k">else</span>:
-        <span class="k">return</span> n + <span class="f">somma</span>(n - 1)</pre>
- <div class="stack"><div>somma(3) → 3 + somma(2)</div><div style="margin-left:5%">somma(2) → 2 + somma(1)</div><div class="base" style="margin-left:10%">somma(1) → 1 &nbsp;(caso base)</div><div class="up" style="margin-left:5%">somma(2) = 2 + 1 = 3</div><div class="up">somma(3) = 3 + 3 = 6</div></div>`,
+ tool:'',
  mission:`<p>Sullo scaffale 0 del magazzino ci sono 3 regali; ogni scaffale ne ha <b>2 in più</b> di quello sotto. <b>Che cosa stampa</b> il programma di Bit?</p>
 <pre><span class="k">def</span> <span class="f">regali</span>(n):
     <span class="k">if</span> n == 0:
@@ -3618,7 +3603,7 @@ function render(){
     <section class="card"><span class="chip">🎄 Escape room di Natale · 4T</span><h2 class="xmas">Aiutiamo Babbo Natale!</h2>
     <div class="sec info"><h3>🗝️ Che cos'è un'escape room</h3><p>È un gioco di squadra in cui bisogna <b>uscire da una situazione bloccata</b>, di solito aprire una porta chiusa, risolvendo una serie di enigmi. Ogni enigma risolto dà un pezzo della soluzione; solo mettendo insieme tutti i pezzi si arriva alla fine.</p><p>Qui la porta è quella del magazzino di Babbo Natale: servono <b>5 cifre</b>, nascoste in cinque enigmi di informatica, matematica, logica e fisica.</p><div class="topics"><span>Cifrario di Cesare</span><span>Binario</span><span>Logica</span><span>Moto accelerato</span><span>Ricorsione in Python</span></div></div>
     <div class="sec info"><h3>📋 Come si gioca</h3><div class="rules">
-      <div><span>📖</span><p>Ogni enigma si apre con un pezzo della storia. Poi il riquadro <b>Lo strumento</b> spiega il metodo da usare, con un esempio, e sotto c'è <b>la missione</b>.</p></div>
+      <div><span>📖</span><p>Ogni enigma si apre con un pezzo della storia e poi presenta <b>la missione</b>. Dove serve, il riquadro <b>Lo strumento</b> spiega prima il metodo da usare con un esempio diverso dall'esercizio.</p></div>
       <div><span>🔓</span><p>Ogni risposta giusta <b>accende una lucina</b> e svela una cifra. Alla fine si inserisce la combinazione e si apre il magazzino.</p></div>
       <div><span>❌</span><p>Ogni <b>risposta sbagliata</b> aggiunge <b>30 secondi</b> al tempo della squadra.</p></div>
       <div><span>💡</span><p>Ogni <b>aiuto</b> richiesto aggiunge <b>2 minuti</b>.</p></div>
@@ -3659,7 +3644,7 @@ function render(){
   const e=E[S.step],used=S.hints.includes(S.step);
   sc.innerHTML=`<div class="page">${storyCard(e)}
   <section class="card"><span class="chip">${e.lab}</span><h2 class="xmas">${e.t}</h2>
-  <div class="sec tool">${e.tool}</div>
+  ${e.tool?`<div class="sec tool">${e.tool}</div>`:''}
   <div class="sec mission"><h3>🎯 La missione</h3>${e.mission}</div>
   <form id="f" class="sec ask"><h3>✍️ La risposta</h3><p style="margin:0">${e.ask}</p>
    <div class="answer"><input id="ans" autocomplete="off" placeholder="${e.ph}"><button class="btn">Verifica</button></div>
